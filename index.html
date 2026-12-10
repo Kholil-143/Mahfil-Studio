@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahfil Studio</title>
+<style>
+@font-face{font-family:'Bornomala';src:url('assets/Bornomala-Bold.ttf') format('truetype');font-weight:bold}
+@font-face{font-family:'HindSiliguri';src:url('assets/HindSiliguri-Bold.ttf') format('truetype');font-weight:bold}
+@font-face{font-family:'HindSiliguri';src:url('assets/HindSiliguri-SemiBold.ttf') format('truetype');font-weight:600}
+@font-face{font-family:'SmoroneAbir';src:url('assets/SmoroneAbir.ttf') format('truetype')}
+@font-face{font-family:'Chayalipi';src:url('assets/Chayalipi.ttf') format('truetype')}
+@font-face{font-family:'Galada';src:url('assets/Galada.ttf') format('truetype')}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'HindSiliguri',sans-serif;background:#1c0510;color:#fdf6ec;padding-bottom:96px}
+header{background:linear-gradient(135deg,#4a0a22,#2e0716);padding:14px 16px 12px;display:flex;align-items:center;gap:12px;border-bottom:2px solid #d4af37;position:sticky;top:0;z-index:20}
+header img{width:46px;height:46px;border-radius:50%}
+header h1{font-size:21px;margin:0;color:#f2d982;letter-spacing:.3px}
+header .ver{font-size:12px;color:#e8c9d4}
+main{padding:14px;max-width:760px;margin:0 auto}
+.screen{display:none}.screen.active{display:block}
+.card{background:#2a0a18;border:1px solid #5c1a34;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:18px;color:#f2d982}
+.card h3{margin:14px 0 8px;font-size:16px;color:#f2d982}
+label{display:block;font-size:14px;color:#e8c9d4;margin:10px 0 4px}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid #7a2a4a;background:#1c0510;color:#fdf6ec;font-family:inherit;font-size:16px}
+textarea{min-height:84px}
+input[type=range]{width:100%;accent-color:#d4af37}
+input[type=file]{width:100%;color:#e8c9d4;font-size:14px}
+.btn{display:inline-block;background:linear-gradient(135deg,#d4af37,#b8912a);color:#2a1602;border:none;border-radius:12px;padding:13px 18px;font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;margin:6px 4px 6px 0}
+.btn.secondary{background:#5c1a34;color:#fdf6ec}
+.btn.danger{background:#8c1d2f;color:#fff}
+.btn:disabled{opacity:.45}
+.btn.big{width:100%;padding:16px;font-size:18px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1.5px solid #d4af37;color:#f2d982;background:transparent;border-radius:999px;padding:9px 15px;font-family:inherit;font-size:15px;cursor:pointer}
+.chip.sel{background:#d4af37;color:#2a1602;font-weight:bold}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.swatch.sel{border-color:#f2d982}
+canvas.poster{width:100%;border-radius:12px;border:1px solid #5c1a34;background:#fff}
+canvas.wave{width:100%;height:110px;background:#1c0510;border-radius:12px;border:1px solid #5c1a34}
+.note{font-size:13.5px;color:#d9b8c6;line-height:1.55}
+.warn{background:#4a2a05;border:1px solid #d4af37;border-radius:12px;padding:11px 13px;font-size:14.5px;color:#ffe9b0}
+.bigrec{width:118px;height:118px;border-radius:50%;border:5px solid #d4af37;background:radial-gradient(circle at 35% 30%,#a51c3d,#6e0f28);color:#fff;font-family:inherit;font-size:17px;font-weight:bold;cursor:pointer;display:block;margin:14px auto}
+.bigrec.recording{animation:pulse 1.1s infinite;background:radial-gradient(circle at 35% 30%,#e0264a,#8c1d2f)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,38,74,.55)}100%{box-shadow:0 0 0 26px rgba(224,38,74,0)}}
+.timer{text-align:center;font-size:34px;font-weight:bold;color:#f2d982;font-variant-numeric:tabular-nums}
+.tele{height:170px;overflow:hidden;background:#12030a;border:1px solid #5c1a34;border-radius:12px;padding:14px;font-size:21px;line-height:1.7;position:relative}
+.tele-inner{transition:transform .3s linear}
+.soundgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.soundgrid button{padding:20px 8px;border-radius:14px;border:1.5px solid #d4af37;background:#3a0d20;color:#f2d982;font-family:inherit;font-size:18px;font-weight:bold;cursor:pointer}
+.appitem{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #5c1a34}
+.appitem img{width:54px;height:54px;border-radius:14px}
+.appitem .nm{font-size:17px;font-weight:bold}
+.histitem{padding:11px 0;border-bottom:1px solid #5c1a34;font-size:15px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:108px;background:#000;color:#ffe9b0;padding:11px 18px;border-radius:999px;font-size:15px;z-index:60;display:none;max-width:92%;text-align:center;border:1px solid #d4af37}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#240612;border-top:2px solid #d4af37;display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom button{flex:1;background:none;border:none;color:#d9b8c6;font-family:inherit;font-size:13.5px;padding:9px 2px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:66px}
+nav.bottom button .ic{font-size:23px;line-height:1}
+nav.bottom button.sel{color:#f2d982;font-weight:bold}
+nav.bottom button.center .ic{width:56px;height:56px;margin-top:-26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a51c3d,#6e0f28);border:3px solid #d4af37;display:flex;align-items:center;justify-content:center;font-size:27px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+nav.bottom button.center.sel{color:#f2d982}
+audio{width:100%;margin:8px 0}
+#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 38%,#5c0e2a,#240612 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .55s ease}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .ring{width:168px;height:168px;border-radius:50%;border:4px solid #d4af37;display:flex;align-items:center;justify-content:center;animation:splashIn .9s cubic-bezier(.2,1.4,.4,1) both,glow 1.6s ease-in-out .9s infinite alternate}
+#splash .ring img{width:152px;height:152px;border-radius:50%}
+@keyframes splashIn{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes glow{from{box-shadow:0 0 18px rgba(212,175,55,.35)}to{box-shadow:0 0 46px rgba(212,175,55,.85)}}
+#splash .wave{display:flex;gap:6px;margin:26px 0 6px;height:38px;align-items:center}
+#splash .wave span{width:7px;border-radius:4px;background:linear-gradient(#f2d982,#d4af37);animation:waveBar .8s ease-in-out infinite alternate}
+@keyframes waveBar{from{height:10px}to{height:38px}}
+#splash h1{color:#f2d982;font-size:34px;margin:8px 0 2px;letter-spacing:1px;animation:fadeUp .8s ease .45s both}
+#splash p{color:#e8c9d4;margin:0;font-size:16px;animation:fadeUp .8s ease .75s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="ring"><img src="assets/logo.png" alt="Mahfil Studio"></div>
+  <div class="wave"><span style="animation-delay:0s"></span><span style="animation-delay:.12s"></span><span style="animation-delay:.24s"></span><span style="animation-delay:.36s"></span><span style="animation-delay:.48s"></span><span style="animation-delay:.36s"></span><span style="animation-delay:.24s"></span><span style="animation-delay:.12s"></span><span style="animation-delay:0s"></span></div>
+  <h1>Mahfil Studio</h1>
+  <p>মাহফিল পোস্টার ও মাইকিং স্টুডিও</p>
+</div>
+<header>
+  <img src="assets/logo.png" alt="Mahfil Studio">
+  <div><h1>Mahfil Studio</h1><div class="ver">মাহফিল পোস্টার ও মাইকিং স্টুডিও · v1.0</div></div>
+</header>
+<main>
+
+<!-- ============ POSTER ============ -->
+<section id="scr-poster" class="screen active">
+  <div class="card">
+    <h2>🖼️ পোস্টার বানান</h2>
+    <label>পোস্টারের ধরন</label>
+    <div class="chips" id="posterTypes">
+      <button class="chip sel" data-t="mahfil">মাহফিল পোস্টার</button>
+      <button class="chip" data-t="dawat">দাওয়াতনামা</button>
+      <button class="chip" data-t="jummah">জুমা</button>
+      <button class="chip" data-t="janaza">জানাজার ঘোষণা</button>
+      <button class="chip" data-t="fb">ফেসবুক কার্ড</button>
+      <button class="chip" data-t="count">কাউন্টডাউন কার্ড</button>
+      <button class="chip" data-t="banner">স্টেজ ব্যানার</button>
+    </div>
+    <label>ডিজাইন (এক ট্যাপে বদলান)</label>
+    <button class="btn big" id="btnDesignChange">🎨 ডিজাইন বদলাও</button>
+    <p class="note" id="designName" style="text-align:center"></p>
+    <label>ছবি থাকবে কিনা</label>
+    <div class="chips" id="photoMode">
+      <button class="chip sel" data-m="photo">📷 ছবিসহ</button>
+      <button class="chip" data-m="nophoto">ছবি ছাড়া</button>
+    </div>
+    <label>পোস্টারের মাপ</label>
+    <select id="pSize">
+      <option value="1080x1350">সাধারণ পোস্টার (1080×1350)</option>
+      <option value="1600x2000">বড় পোস্টার (1600×2000)</option>
+      <option value="2480x3508">A4 প্রিন্ট (2480×3508)</option>
+    </select>
+    <label>শিরোনাম</label>
+    <input type="text" id="pTitle" value="বার্ষিক তাফসিরুল কুরআন মাহফিল">
+    <label>প্রতিষ্ঠান / মসজিদের নাম</label>
+    <input type="text" id="pOrg" value="উদাহরণ জামে মসজিদ">
+    <div class="row">
+      <div><label>তারিখ</label><input type="date" id="pDate"></div>
+      <div><label>সময়</label><input type="text" id="pTime" value="বাদ আছর"></div>
+    </div>
+    <label>স্থান</label>
+    <input type="text" id="pPlace" value="মসজিদ প্রাঙ্গণ">
+    <label>প্রধান অতিথি</label>
+    <input type="text" id="pGuest" value="মাওলানা আব্দুল্লাহ আল মামুন">
+    <label>প্রধান বক্তা</label>
+    <input type="text" id="pSpeaker" value="মুফতি আব্দুর রহমান">
+    <label>আমন্ত্রিত মেহমান / বিশেষ বক্তা (প্রতি লাইনে একজন)</label>
+    <textarea id="pSpeakers">মাওলানা হাবিবুর রহমান</textarea>
+    <div class="row">
+      <div><label>সভাপতি</label><input type="text" id="pChair" value="আলহাজ মো. আব্দুল করিম"></div>
+      <div><label>ক্বেরাত</label><input type="text" id="pQerat" value="হাফেজ মুহাম্মাদ ইউসুফ"></div>
+    </div>
+    <label>আরোজগুজার</label>
+    <input type="text" id="pContact" value="হাফেজ খলিলুর রহমান">
+    <label>যোগাযোগের ফোন</label>
+    <input type="text" id="pPhone" value="+8801910664497">
+    <label>বক্তার ছবি (ছবিসহ ডিজাইনের জন্য)</label>
+    <input type="file" id="pPhoto" accept="image/*">
+    <label>লোকেশন লিংক (QR কোডের জন্য, ঐচ্ছিক)</label>
+    <input type="text" id="pQr" placeholder="https://maps.google.com/...">
+    <button class="btn big" id="btnPoster">পোস্টার তৈরি করুন</button>
+  </div>
+  <div class="card">
+    <canvas id="posterCanvas" class="poster" width="1080" height="1350"></canvas>
+    <div>
+      <button class="btn" id="btnPosterDl">⬇️ PNG ডাউনলোড</button>
+      <button class="btn secondary" id="btnPosterShare">শেয়ার করুন</button>
+      <button class="btn secondary" id="btnPosterPrint">🖨️ প্রিন্ট / PDF</button>
+    </div>
+    <button class="btn" id="btnPosterToMiking">🎙️ পোস্টার থেকে মাইকিং তৈরি করুন</button>
+    <button class="btn secondary" id="btnPosterMikingSpeak">🔊 গম্ভীর কণ্ঠে মাইকিং শুনুন</button>
+    <button class="btn" id="btnPackage">📦 এক ক্লিকে পুরো প্যাকেজ</button>
+    <label>ফেসবুক ক্যাপশন</label>
+    <textarea id="fbCaption" style="min-height:130px" placeholder="প্যাকেজ বাটনে চাপ দিলে পোস্টার ডাউনলোড হবে, ক্যাপশন এখানে তৈরি হবে আর মাইকিং লেখা রেকর্ডিং ট্যাবে বসে যাবে"></textarea>
+    <button class="btn secondary" id="btnCaptionCopy">ক্যাপশন কপি করুন</button>
+    <p class="note">স্টেজ ব্যানার বড় মাপে (1920×720) তৈরি হয় প্রিন্টের জন্য। তারিখের সঙ্গে বাংলা ও হিজরি তারিখ অটো বসে।</p>
+  </div>
+</section>
+
+<!-- ============ RECORD ============ -->
+<section id="scr-record" class="screen">
+  <div class="card">
+    <h2>🎙️ মাইকিং স্ক্রিপ্ট তৈরি</h2>
+    <div class="row">
+      <div><label>মাহফিলের নাম</label><input type="text" id="sName" value="বার্ষিক তাফসিরুল কুরআন মাহফিল"></div>
+      <div><label>তারিখ</label><input type="date" id="sDate"></div>
+    </div>
+    <label>স্থান</label><input type="text" id="sPlace" value="উদাহরণ জামে মসজিদ প্রাঙ্গণ">
+    <label>বক্তাদের নাম</label><input type="text" id="sSpeakers" value="প্রধান অতিথি মাওলানা আব্দুল্লাহ আল মামুন ও প্রধান বক্তা মুফতি আব্দুর রহমান">
+    <button class="btn" id="btnScript">ঘোষণার লেখা তৈরি করুন</button>
+    <label>ঘোষণার লেখা (রেকর্ডের সময় স্ক্রল হবে)</label>
+    <textarea id="sText" style="min-height:110px"></textarea>
+  </div>
+  <div class="card">
+    <h2>🔴 রেকর্ডিং</h2>
+    <div class="tele" id="teleBox"><div class="tele-inner" id="teleInner">ঘোষণার লেখা তৈরি করে রেকর্ড বাটন চাপুন — লেখা এখানে স্ক্রল হবে, দেখে দেখে বলতে পারবেন।</div></div>
+    <div class="timer" id="recTimer">00:00</div>
+    <button class="bigrec" id="btnRec">● রেকর্ড</button>
+    <div style="text-align:center">
+      <button class="btn secondary" id="btnRecPause" disabled>⏸️ বিরতি</button>
+      <button class="btn danger" id="btnRecStop" disabled>⏹️ শেষ করুন</button>
+    </div>
+    <p class="note">লম্বা বয়ান রেকর্ড করে অডিও ট্যাব থেকে ১০ মিনিট করে ভাগ করে ডাউনলোড করা যাবে। রেকর্ড শেষ হলে অডিও ট্যাবে গিয়ে এনহ্যান্স, ইকো ও গজল যোগ করুন।</p>
+    <audio id="recPreview" controls style="display:none"></audio>
+  </div>
+  <div class="card">
+    <h2>🎧 লাইভ ইকো</h2>
+    <div class="warn">⚠️ অবশ্যই হেডফোন ব্যবহার করুন — স্পিকারে চালালে জোরে শব্দ (ফিডব্যাক) হতে পারে।</div>
+    <label>লাইভ ভয়েস প্রিসেট</label>
+    <div class="chips" id="livePresets">
+      <button class="chip sel" data-lp="miking">মাইকিং</button>
+      <button class="chip" data-lp="waz">ওয়াজ</button>
+      <button class="chip" data-lp="gojol">গজল</button>
+      <button class="chip" data-lp="azan">আজান</button>
+      <button class="chip" data-lp="grave">গম্ভীর কণ্ঠ</button>
+    </div>
+    <label>ইকোর পরিমাণ</label><input type="range" id="liveEchoAmt" min="0" max="100" value="45">
+    <button class="btn" id="btnLive">লাইভ ইকো চালু করুন</button>
+    <button class="btn danger" id="btnLiveStop" disabled>বন্ধ করুন</button>
+  </div>
+</section>
+
+<!-- ============ AUDIO ============ -->
+<section id="scr-audio" class="screen">
+  <div class="card">
+    <h2>🎚️ অডিও এনহ্যান্স ও এডিট</h2>
+    <label>অডিও ফাইল বেছে নিন (বা রেকর্ডিং ট্যাব থেকে রেকর্ড করুন)</label>
+    <input type="file" id="aFile" accept="audio/*">
+    <canvas id="waveCanvas" class="wave" width="1000" height="220"></canvas>
+    <div class="row">
+      <div><label>শুরু কাটুন (সেকেন্ড)</label><input type="number" id="trimStart" value="0" min="0" step="0.5"></div>
+      <div><label>শেষ কাটুন (সেকেন্ড, 0 = শেষ পর্যন্ত)</label><input type="number" id="trimEnd" value="0" min="0" step="0.5"></div>
+    </div>
+    <h3>প্রিসেট</h3>
+    <div class="chips" id="presets">
+      <button class="chip sel" data-p="miking">মাইকিং</button>
+      <button class="chip" data-p="waz">ওয়াজ</button>
+      <button class="chip" data-p="gojol">গজল</button>
+      <button class="chip" data-p="azan">আজান</button>
+      <button class="chip" data-p="plain">সাধারণ</button>
+    </div>
+    <label>ইকো <span id="vEcho"></span></label><input type="range" id="slEcho" min="0" max="100" value="35">
+    <label>রিভার্ব (গমগমে ভাব) <span id="vRev"></span></label><input type="range" id="slRev" min="0" max="100" value="40">
+    <label>বেস (গলা ভারী) <span id="vBass"></span></label><input type="range" id="slBass" min="0" max="100" value="55">
+    <label>স্পষ্টতা <span id="vClar"></span></label><input type="range" id="slClar" min="0" max="100" value="55">
+    <label>ভলিউম <span id="vVol"></span></label><input type="range" id="slVol" min="0" max="150" value="100">
+    <button class="btn big" id="btnOneTap">✨ এক ট্যাপে এনহ্যান্স (সব ঠিক করে দেবে)</button>
+    <h3>🔇 নয়েজ ক্যান্সেলেশন</h3>
+    <button class="btn secondary" id="btnNoiseLearn">🎧 নয়েজ শেখা — ৩ সেকেন্ড নীরবতা রেকর্ড করুন</button>
+    <p class="note" id="noiseLearnNote">জায়গার ব্যাকগ্রাউন্ড শব্দ (ফ্যান, রাস্তা) আগে শিখে নিলে নয়েজ ক্যান্সেলেশন অনেক ভালো হয়। চুপ করে থাকুন, শুধু আশপাশের শব্দ রেকর্ড হবে; তারপর এনহ্যান্স চাপলেই সেই শব্দ বাদ যাবে।</p>
+    <label>নয়েজ ক্যান্সেলেশনের শক্তি <span id="vNoise"></span></label>
+    <input type="range" id="slNoise" min="0" max="100" value="55">
+    <label><input type="checkbox" id="chkDeess" checked style="width:auto"> ডি-এসার (শিসের মতো শব্দ কমানো)</label>
+    <label><input type="checkbox" id="chkHum" checked style="width:auto"> হাম রিমুভ (বিদ্যুতের গুঞ্জন কমানো)</label>
+    <h3>🎛️ ইকুয়ালাইজার (5 ব্যান্ড)</h3>
+    <label>বেস 60Hz</label><input type="range" id="eq0" min="-12" max="12" value="3">
+    <label>লো 250Hz</label><input type="range" id="eq1" min="-12" max="12" value="1">
+    <label>মিড 1kHz</label><input type="range" id="eq2" min="-12" max="12" value="0">
+    <label>হাই 4kHz</label><input type="range" id="eq3" min="-12" max="12" value="2">
+    <label>এয়ার 12kHz</label><input type="range" id="eq4" min="-12" max="12" value="1">
+    <h3>🏛️ রিভার্বের ধরন</h3>
+    <div class="chips" id="revTypes">
+      <button class="chip sel" data-r="mosque">মসজিদ</button>
+      <button class="chip" data-r="hall">হল</button>
+      <button class="chip" data-r="room">রুম</button>
+      <button class="chip" data-r="stadium">স্টেডিয়াম</button>
+    </div>
+    <label>ইকোর সময় (মিলিসেকেন্ড)</label><input type="range" id="slEchoTime" min="80" max="600" value="270">
+    <label>ইকো ফিডব্যাক</label><input type="range" id="slEchoFb" min="0" max="80" value="38">
+    <label>কোরাস</label><input type="range" id="slChorus" min="0" max="100" value="0">
+    <label>স্টেরিও ওয়াইড (চওড়া শব্দ)</label><input type="range" id="slWide" min="0" max="100" value="20">
+    <label>পিচ (কম = গম্ভীর কণ্ঠ)</label><input type="range" id="slPitch" min="70" max="130" value="100">
+    <label>গতি</label><input type="range" id="slSpeed" min="70" max="130" value="100">
+    <label>ফেড ইন (সেকেন্ড)</label><input type="number" id="fadeIn" value="0.3" min="0" step="0.1">
+    <label>ফেড আউট (সেকেন্ড)</label><input type="number" id="fadeOut" value="0.5" min="0" step="0.1">
+    <label><input type="checkbox" id="chkNormalize" checked style="width:auto"> লাউডনেস নরমালাইজ (শব্দের মাত্রা ঠিক করা)</label>
+    <label><input type="checkbox" id="chkSilence" style="width:auto"> নীরব অংশ অটো কেটে ফেলা</label>
+    <button class="btn secondary" id="btnUndo" disabled>↩️ আগের অবস্থায় ফিরুন (Undo)</button>
+    <h3>গজল / অডিও যোগ করুন</h3>
+    <label>শুরুতে গজল</label><input type="file" id="gojolBefore" accept="audio/*">
+    <label>শেষে গজল</label><input type="file" id="gojolAfter" accept="audio/*">
+    <label>পেছনে হালকা সুর (ভয়েসের নিচে বাজবে)</label><input type="file" id="bgAudio" accept="audio/*">
+    <button class="btn big" id="btnProcess">✨ এনহ্যান্স করে তৈরি করুন</button>
+    <audio id="outPreview" controls style="display:none"></audio>
+    <div>
+      <button class="btn" id="btnAudioDl" disabled>⬇️ অডিও ডাউনলোড (WAV)</button>
+      <button class="btn secondary" id="btnAudioShare" disabled>শেয়ার করুন</button>
+    </div>
+    <p class="note">নয়েজ রিমুভ পেছনের হালকা শব্দ কমায়; খুব বেশি শব্দ থাকলে পুরোপুরি মুছতে পারে না — শান্ত জায়গায় রেকর্ড করলে সবচেয়ে ভালো ফল পাবেন।</p>
+  </div>
+  <div class="card">
+    <h2>🔁 অটো রিপিট মাইকিং</h2>
+    <label>কত সেকেন্ড বিরতি দিয়ে আবার বাজবে</label>
+    <input type="number" id="repeatGap" value="10" min="0">
+    <button class="btn" id="btnRepeat">▶️ অটো রিপিট চালু</button>
+    <button class="btn danger" id="btnRepeatStop" disabled>বন্ধ করুন</button>
+    <p class="note">গাড়িতে মাইকিং চালানোর জন্য — তৈরি করা অডিও বারবার বাজবে, স্ক্রিন জ্বলে থাকবে।</p>
+  </div>
+  <div class="card">
+    <h2>✂️ বয়ান ১০ মিনিট করে ভাগ</h2>
+    <button class="btn" id="btnSplit">ভাগ করে ডাউনলোড করুন</button>
+    <p class="note">লম্বা বয়ান ফেসবুকে দেওয়ার জন্য ১০ মিনিটের অংশে ভাগ হবে (একটি করে ডাউনলোড হবে)।</p>
+  </div>
+  <div class="card">
+    <h2>🔔 সাউন্ড বোর্ড</h2>
+    <div class="soundgrid">
+      <button data-say="আল্লাহু আকবার, আল্লাহু আকবার">তাকবির</button>
+      <button data-say="আল্লাহুম্মা সাল্লি আলা মুহাম্মাদ, ওয়া আলা আলি মুহাম্মাদ">দরুদ</button>
+      <button data-say="সুবহানাল্লাহ">সুবহানাল্লাহ</button>
+      <button data-say="আলহামদুলিল্লাহ">আলহামদুলিল্লাহ</button>
+      <button data-say="মাশাআল্লাহ, মাশাআল্লাহ">মাশাআল্লাহ</button>
+      <button id="btnChime">🔔 ঘণ্টা ধ্বনি</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TTS ============ -->
+<section id="scr-tts" class="screen">
+  <div class="card">
+    <h2>🗣️ টেক্সট-টু-স্পিচ (গম্ভীর কণ্ঠ)</h2>
+    <label>যা বলাতে চান লিখুন</label>
+    <textarea id="ttsText" style="min-height:130px">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ। সম্মানিত এলাকাবাসী, আগামী শনিবার বাদ আছর উদাহরণ জামে মসজিদ প্রাঙ্গণে বার্ষিক তাফসিরুল কুরআন মাহফিল অনুষ্ঠিত হবে, ইনশাআল্লাহ। আপনারা সবাই আমন্ত্রিত।</textarea>
+    <label>কণ্ঠ বেছে নিন</label>
+    <select id="ttsVoice"></select>
+    <label>গলার গভীরতা (কম = বেশি গম্ভীর)</label>
+    <input type="range" id="ttsPitch" min="30" max="120" value="60">
+    <label>বলার গতি</label>
+    <input type="range" id="ttsRate" min="50" max="120" value="82">
+    <div>
+      <button class="btn big" id="btnTts">▶️ গম্ভীর কণ্ঠে শুনুন</button>
+      <button class="btn danger" id="btnTtsStop">বন্ধ করুন</button>
+    </div>
+    <p class="note" id="ttsNote">কণ্ঠ ফোনের নিজস্ব বাংলা ভয়েস দিয়ে তৈরি হয় — গভীর ও ধীর করে মাহফিলের ঘোষণার মতো শোনানো হয়। ফোনে বাংলা ভয়েস না থাকলে সেটিংস থেকে বাংলা (বাংলাদেশ) ভয়েস ডাউনলোড করতে হবে।</p>
+  </div>
+</section>
+
+<!-- ============ MORE ============ -->
+<section id="scr-more" class="screen">
+  <div class="card">
+    <h2>🗂️ হিস্ট্রি (আগের কাজ)</h2>
+    <div id="historyList"><p class="note">এখনো কিছু সেভ হয়নি। পোস্টার বা অডিও তৈরি করলে এখানে থাকবে।</p></div>
+    <button class="btn secondary" id="btnHistClear">হিস্ট্রি মুছুন</button>
+  </div>
+  <div class="card">
+    <h2>📱 আমার আরো অ্যাপ</h2>
+    <div class="appitem"><img src="assets/app-muslimpath.png" alt="Muslim Path">
+      <div style="flex:1"><div class="nm">Muslim Path</div><div class="note">নামাজের সময়, কোরআন, হাদিস ও কিতাব</div></div>
+      <a class="btn" href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk">ডাউনলোড</a></div>
+    <div class="appitem"><img src="assets/app-hafezi.png" alt="Hafezi Quran">
+      <div style="flex:1"><div class="nm">Hafezi Quran</div><div class="note">হাফেজি কোরআন শরীফ, সম্পূর্ণ অফলাইন</div></div>
+      <a class="btn" href="https://github.com/Kholil-143/Hafezi-Quran/releases/latest/download/Hafezi-Quran.apk">ডাউনলোড</a></div>
+  </div>
+  <div class="card">
+    <h2>ℹ️ সম্পর্কে ও যোগাযোগ</h2>
+    <p style="line-height:1.8;margin:0">
+      <b>Mahfil Studio</b> · v1.0<br>
+      তৈরি করেছেন: <b>হাফেজ খলিলুর রহমান</b> (Hafez Khalilur Rahman)<br>
+      ইমেইল: mdkholil500a@gmail.com<br>
+      ফোন: +8801910664497<br>
+      <span class="note">মাহফিলের পোস্টার, মাইকিং রেকর্ডিং, অডিও এনহ্যান্স ও ঘোষণার জন্য তৈরি — ইন্টারনেট ছাড়াই চলে।</span>
+    </p>
+  </div>
+</section>
+</main>
+
+<nav class="bottom" id="bottomNav">
+  <button data-scr="poster" class="sel"><span class="ic">🖼️</span>পোস্টার</button>
+  <button data-scr="record" class="center"><span class="ic">🎙️</span>রেকর্ডিং</button>
+  <button data-scr="audio"><span class="ic">🎚️</span>অডিও</button>
+  <button data-scr="tts"><span class="ic">🗣️</span>টেক্সট-টু-স্পিচ</button>
+  <button data-scr="more"><span class="ic">☰</span>আরো</button>
+</nav>
+<div id="toast"></div>
+<script src="lib/qrcode.min.js"></script>
+<script>
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},3400); }
+function bnNum(n){ return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d];}); }
+
+/* ---------- bottom navigation ---------- */
+document.querySelectorAll('#bottomNav button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#bottomNav button').forEach(function(x){x.classList.remove('sel');});
+    b.classList.add('sel');
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+    $('scr-'+b.dataset.scr).classList.add('active');
+    window.scrollTo(0,0);
+  });
+});
+function gotoTab(name){ document.querySelector('#bottomNav button[data-scr="'+name+'"]').click(); }
+
+/* ---------- history ---------- */
+function histAdd(kind, title){
+  try{
+    var h = JSON.parse(localStorage.getItem('ms_history')||'[]');
+    h.unshift({kind:kind, title:title, at:new Date().toLocaleString('bn-BD')});
+    localStorage.setItem('ms_history', JSON.stringify(h.slice(0,60)));
+    histRender();
+  }catch(e){}
+}
+function histRender(){
+  var h=[]; try{ h=JSON.parse(localStorage.getItem('ms_history')||'[]'); }catch(e){}
+  if(!h.length){ $('historyList').innerHTML='<p class="note">এখনো কিছু সেভ হয়নি। পোস্টার বা অডিও তৈরি করলে এখানে থাকবে।</p>'; return; }
+  $('historyList').innerHTML = h.map(function(x){
+    return '<div class="histitem">'+(x.kind==='poster'?'🖼️':'🎙️')+' '+escapeHtml(x.title)+'<br><span class="note">'+escapeHtml(x.at)+'</span></div>';
+  }).join('');
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+$('btnHistClear').addEventListener('click', function(){ localStorage.removeItem('ms_history'); histRender(); toast('হিস্ট্রি মোছা হয়েছে'); });
+
+/* ---------- save / share helpers (Capacitor nativePromise only) ---------- */
+function isNative(){ return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); }
+function blobToBase64(blob){
+  return new Promise(function(res,rej){
+    var r=new FileReader();
+    r.onload=function(){ res(String(r.result).split(',')[1]); };
+    r.onerror=rej; r.readAsDataURL(blob);
+  });
+}
+function saveBlob(blob, filename){
+  if(isNative() && Capacitor.nativePromise){
+    return blobToBase64(blob).then(function(b64){
+      return Capacitor.nativePromise('Filesystem','writeFile',{path:filename,data:b64,directory:'DOCUMENTS',recursive:true});
+    }).then(function(){
+      return Capacitor.nativePromise('Filesystem','getUri',{path:filename,directory:'DOCUMENTS'});
+    }).then(function(r){
+      toast('সেভ হয়েছে: Documents/'+filename);
+      return r.uri;
+    }).catch(function(e){ toast('সেভ হয়নি: '+(e&&e.message||e)); throw e; });
+  }
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast('ডাউনলোড শুরু হয়েছে: '+filename);
+  return Promise.resolve(null);
+}
+function shareBlob(blob, filename, title){
+  if(isNative() && Capacitor.nativePromise){
+    return saveBlob(blob, filename).then(function(uri){
+      if(uri) return Capacitor.nativePromise('Share','share',{title:title||filename,text:title||filename,url:uri});
+    }).catch(function(){});
+  }
+  if(navigator.share && navigator.canShare){
+    var f=new File([blob],filename,{type:blob.type});
+    if(navigator.canShare({files:[f]})) return navigator.share({files:[f],title:title||filename}).catch(function(){});
+  }
+  return saveBlob(blob, filename);
+}
+</script>
+<script>
+'use strict';
+/* ================= POSTER (professional templates) ================= */
+var posterType='mahfil', posterPhoto=null, photoMode='photo', designIdx=0;
+var DESIGNS=[
+ {name:'রাজকীয় মেরুন', bg1:'#5c0e2a',bg2:'#240612',panel:'#3d0a1e',accent:'#d4af37',accent2:'#f2d982',text:'#fdf6ec',sub:'#ffe9a8',ribbon:'#8c1d2f',font:'SmoroneAbir',layout:'arch'},
+ {name:'পান্না সবুজ', bg1:'#06503a',bg2:'#02241a',panel:'#04382a',accent:'#d4af37',accent2:'#ffe9a8',text:'#f4fbf6',sub:'#ffe9a8',ribbon:'#0b6b4f',font:'Chayalipi',layout:'arch'},
+ {name:'রাজকীয় নীল', bg1:'#0d3570',bg2:'#04122e',panel:'#0a2852',accent:'#e8c766',accent2:'#ffe9a8',text:'#f2f7ff',sub:'#ffe9a8',ribbon:'#14508c',font:'Bornomala',layout:'ribbon'},
+ {name:'বেগুনি সন্ধ্যা', bg1:'#3d1466',bg2:'#150430',panel:'#2c0d4c',accent:'#e8c766',accent2:'#ffd9ec',text:'#faf4ff',sub:'#ffe9a8',ribbon:'#6d28a8',font:'Galada',layout:'arch'},
+ {name:'সোনালি কালো', bg1:'#2b2b31',bg2:'#070709',panel:'#1a1a1f',accent:'#d4af37',accent2:'#f2d982',text:'#ffffff',sub:'#f2d982',ribbon:'#8c6a14',font:'SmoroneAbir',layout:'ribbon'},
+ {name:'গাঢ় টিল', bg1:'#065a63',bg2:'#02262b',panel:'#04414a',accent:'#e8c766',accent2:'#c9f2e8',text:'#f0fdfa',sub:'#ffe9a8',ribbon:'#0b5563',font:'Chayalipi',layout:'split'},
+ {name:'ক্রিম ঐতিহ্য', bg1:'#fdf3da',bg2:'#ecd9ae',panel:'#fffaf0',accent:'#8c6a14',accent2:'#6e0f28',text:'#3a2405',sub:'#6e0f28',ribbon:'#6e0f28',font:'Bornomala',layout:'arch',light:true},
+ {name:'গোলাপি মেরুন', bg1:'#7a1230',bg2:'#2b0714',panel:'#570d24',accent:'#f2c14e',accent2:'#ffd9e2',text:'#fff5f7',sub:'#ffe9a8',ribbon:'#a51c3d',font:'Galada',layout:'split'}
+];
+(function(){
+  document.querySelectorAll('#posterTypes .chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('#posterTypes .chip').forEach(function(x){x.classList.remove('sel');});
+      c.classList.add('sel'); posterType=c.dataset.t; drawPoster();
+    });
+  });
+  document.querySelectorAll('#photoMode .chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('#photoMode .chip').forEach(function(x){x.classList.remove('sel');});
+      c.classList.add('sel'); photoMode=c.dataset.m; drawPoster();
+    });
+  });
+  $('btnDesignChange').addEventListener('click',function(){
+    designIdx=(designIdx+1)%DESIGNS.length; drawPoster();
+    toast('ডিজাইন: '+DESIGNS[designIdx].name+' ('+bnNum(designIdx+1)+'/'+bnNum(DESIGNS.length)+')');
+  });
+  ['pTitle','pOrg','pDate','pTime','pPlace','pGuest','pSpeaker','pSpeakers','pChair','pQerat','pContact','pPhone','pQr','pSize'].forEach(function(id){
+    $(id).addEventListener('input', drawPoster);
+  });
+  $('pPhoto').addEventListener('change', function(){
+    var f=this.files[0]; if(!f) return;
+    var img=new Image();
+    img.onload=function(){ posterPhoto=img; photoMode='photo';
+      document.querySelectorAll('#photoMode .chip').forEach(function(x){x.classList.toggle('sel',x.dataset.m==='photo');});
+      drawPoster(); };
+    img.src=URL.createObjectURL(f);
+  });
+  var today=new Date(); today.setDate(today.getDate()+7);
+  $('pDate').value=today.toISOString().slice(0,10);
+  $('sDate').value=today.toISOString().slice(0,10);
+})();
+
+function wrapText(ctx, text, maxW){
+  var words=String(text).split(/\s+/), lines=[], line='';
+  words.forEach(function(w){
+    var test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=w; }
+    else line=test;
+  });
+  if(line) lines.push(line);
+  return lines;
+}
+function drawLines(ctx, text, cx, y, maxW, lh){
+  wrapText(ctx,text,maxW).forEach(function(l){ ctx.fillText(l,cx,y); y+=lh; });
+  return y;
+}
+function bnDateStr(d){
+  try{ return new Intl.DateTimeFormat('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d); }
+  catch(e){ return d.toDateString(); }
+}
+function hijriStr(d){
+  try{ var parts=new Intl.DateTimeFormat('bn-BD-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).formatToParts(d);
+    var get=function(k){ var x=parts.filter(function(q){return q.type===k;})[0]; return x?x.value:''; };
+    return get('day')+' '+get('month')+', '+get('year')+' হিজরি'; }
+  catch(e){ return ''; }
+}
+function drawQr(ctx, text, x, y, size){
+  try{
+    var qr=qrcode(0,'M'); qr.addData(text); qr.make();
+    var n=qr.getModuleCount(), cell=size/n;
+    ctx.fillStyle='#ffffff'; ctx.fillRect(x-10,y-10,size+20,size+20);
+    ctx.fillStyle='#000000';
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++)
+      if(qr.isDark(r,c)) ctx.fillRect(x+c*cell, y+r*cell, Math.ceil(cell), Math.ceil(cell));
+    return true;
+  }catch(e){ return false; }
+}
+/* --- ornament helpers (k = scale unit, design drawn on 1080-wide grid) --- */
+function pattern(ctx,W,H,t,k){
+  ctx.save(); ctx.globalAlpha=t.light?0.10:0.13; ctx.strokeStyle=t.accent; ctx.lineWidth=2*k;
+  var s=120*k;
+  for(var x=-s;x<W+s;x+=s) for(var y=-s;y<H+s;y+=s){
+    ctx.beginPath();
+    ctx.moveTo(x,y-s/2); ctx.lineTo(x+s/2,y); ctx.lineTo(x,y+s/2); ctx.lineTo(x-s/2,y); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x,y,7*k,0,7); ctx.stroke();
+  }
+  ctx.restore();
+}
+function rays(ctx,cx,cy,W,H,t){
+  ctx.save(); ctx.globalAlpha=0.05; ctx.fillStyle=t.accent2;
+  for(var i=0;i<24;i++){
+    var a=i/24*Math.PI*2;
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,Math.max(W,H),a,a+0.07); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+function corner(ctx,x,y,k,t,fx,fy){
+  ctx.save(); ctx.translate(x,y); ctx.scale(fx,fy); ctx.strokeStyle=t.accent; ctx.lineWidth=5*k;
+  ctx.beginPath(); ctx.moveTo(0,110*k); ctx.quadraticCurveTo(0,0,110*k,0); ctx.stroke();
+  ctx.lineWidth=3*k;
+  ctx.beginPath(); ctx.moveTo(0,74*k); ctx.quadraticCurveTo(0,0,74*k,0); ctx.stroke();
+  ctx.fillStyle=t.accent;
+  ctx.beginPath(); ctx.arc(26*k,26*k,10*k,0,7); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(58*k,8*k); ctx.lineTo(70*k,26*k); ctx.lineTo(58*k,44*k); ctx.lineTo(46*k,26*k); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function domeSilhouette(ctx,W,H,t,k){
+  ctx.save(); ctx.fillStyle=t.light?'rgba(110,15,40,0.16)':'rgba(0,0,0,0.35)';
+  var base=H, cx=W/2;
+  ctx.beginPath(); ctx.arc(cx,base-40*k,300*k,Math.PI,0); ctx.fill();
+  ctx.fillRect(cx-300*k,base-40*k,600*k,40*k);
+  [-430,430].forEach(function(dx){
+    ctx.fillRect(cx+dx*k-34*k,base-330*k,68*k,330*k);
+    ctx.beginPath(); ctx.moveTo(cx+dx*k-52*k,base-325*k); ctx.lineTo(cx+dx*k+52*k,base-325*k);
+    ctx.lineTo(cx+dx*k,base-470*k); ctx.closePath(); ctx.fill();
+  });
+  ctx.restore();
+}
+function ribbon(ctx,cx,y,w,h,text,t,k){
+  ctx.save();
+  ctx.fillStyle=t.ribbon;
+  ctx.beginPath();
+  ctx.moveTo(cx-w/2,y-h/2); ctx.lineTo(cx+w/2,y-h/2); ctx.lineTo(cx+w/2-26*k,y);
+  ctx.lineTo(cx+w/2,y+h/2); ctx.lineTo(cx-w/2,y+h/2); ctx.lineTo(cx-w/2+26*k,y); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle=t.accent; ctx.lineWidth=3*k; ctx.stroke();
+  ctx.fillStyle='#ffffff'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='bold '+(h*0.46)+'px HindSiliguri';
+  ctx.shadowColor='rgba(0,0,0,0.45)'; ctx.shadowBlur=6*k; ctx.shadowOffsetY=3*k;
+  ctx.fillText(text,cx,y+2*k);
+  ctx.restore();
+}
+function roleBlock(ctx,cx,y,role,name,t,k,maxW,big){
+  if(!name || !name.trim()) return y;
+  ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='bold '+(big?36:32)*k+'px HindSiliguri';
+  var rw=ctx.measureText(role).width+52*k, rh=(big?52:46)*k;
+  ctx.fillStyle=t.ribbon;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(cx-rw/2,y-rh/2,rw,rh,rh/2); else ctx.rect(cx-rw/2,y-rh/2,rw,rh);
+  ctx.fill(); ctx.strokeStyle=t.accent; ctx.lineWidth=2.5*k; ctx.stroke();
+  ctx.fillStyle='#ffffff'; ctx.fillText(role,cx,y+2*k);
+  y+=rh/2+(big?44:38)*k;
+  ctx.fillStyle=t.text; ctx.font='bold '+(big?52:44)*k+'px HindSiliguri';
+  ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=8*k; ctx.shadowOffsetY=3*k;
+  y=drawLines(ctx,name,cx,y,maxW,(big?64:54)*k);
+  ctx.restore();
+  return y+(big?18:12)*k;
+}
+function photoCircle(ctx,img,cx,cy,r,t,k){
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.closePath(); ctx.clip();
+  if(img){
+    var sc=Math.max(r*2/img.width,r*2/img.height);
+    ctx.drawImage(img,cx-img.width*sc/2,cy-img.height*sc/2,img.width*sc,img.height*sc);
+  }else{
+    ctx.fillStyle=t.panel; ctx.fillRect(cx-r,cy-r,r*2,r*2);
+    ctx.fillStyle=t.sub; ctx.font='bold '+44*k+'px HindSiliguri';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('বক্তার ছবি',cx,cy);
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle=t.accent; ctx.lineWidth=9*k;
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.stroke();
+  ctx.strokeStyle=t.accent2; ctx.lineWidth=3*k;
+  ctx.beginPath(); ctx.arc(cx,cy,r+13*k,0,7); ctx.stroke();
+  ctx.restore();
+}
+
+function drawPoster(){
+  var cv=$('posterCanvas'), ctx=cv.getContext('2d');
+  var t=DESIGNS[designIdx];
+  $('designName').textContent='ডিজাইন: '+t.name+' ('+bnNum(designIdx+1)+'/'+bnNum(DESIGNS.length)+') — পছন্দ না হলে আবার "ডিজাইন বদলাও" চাপুন';
+  var sizes={fb:[1200,630],banner:[1920,720],jummah:[1080,1080],janaza:[1080,1080],count:[1080,1080]};
+  var sz;
+  if(sizes[posterType]) sz=sizes[posterType];
+  else { var p=$('pSize').value.split('x'); sz=[+p[0],+p[1]]; }
+  var W=sz[0], H=sz[1]; cv.width=W; cv.height=H;
+  var wide=(W>H), k=wide?H/640:Math.min(W/1080,H/1280), cx=W/2;
+  var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,t.bg1); g.addColorStop(1,t.bg2);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  rays(ctx,cx,H*0.30,W,H,t);
+  pattern(ctx,W,H,t,k);
+  domeSilhouette(ctx,W,H,t,k);
+  /* ornamental double border + corners */
+  ctx.strokeStyle=t.accent; ctx.lineWidth=7*k; ctx.strokeRect(26*k,26*k,W-52*k,H-52*k);
+  ctx.lineWidth=2.5*k; ctx.strokeRect(46*k,46*k,W-92*k,H-92*k);
+  corner(ctx,46*k,46*k,k,t,1,1); corner(ctx,W-46*k,46*k,k,t,-1,1);
+  corner(ctx,46*k,H-46*k,k,t,1,-1); corner(ctx,W-46*k,H-46*k,k,t,-1,-1);
+  if(t.layout==='arch' && !wide){
+    ctx.save(); ctx.strokeStyle=t.accent; ctx.globalAlpha=0.85; ctx.lineWidth=4*k;
+    ctx.beginPath();
+    ctx.moveTo(90*k,H-90*k); ctx.lineTo(90*k,H*0.34);
+    ctx.quadraticCurveTo(90*k,110*k,cx,86*k);
+    ctx.quadraticCurveTo(W-90*k,110*k,W-90*k,H*0.34);
+    ctx.lineTo(W-90*k,H-90*k); ctx.stroke(); ctx.restore();
+  }
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  var dateVal=$('pDate').value?new Date($('pDate').value+'T12:00:00'):new Date();
+  var title=$('pTitle').value, org=$('pOrg').value, time=$('pTime').value, place=$('pPlace').value;
+  if(posterType==='janaza') title='জানাজার নামাজের ঘোষণা';
+  if(posterType==='jummah') title='জুমার নামাজ';
+  var y=(wide?80:96)*k;
+  ctx.save();
+  ctx.fillStyle=t.sub; ctx.font='bold '+(wide?38:46)*k+'px HindSiliguri';
+  ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=8*k;
+  ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',cx,y); ctx.restore();
+  y+=(wide?56:82)*k;
+  if(posterType==='dawat'){
+    ctx.fillStyle=t.sub; ctx.font='bold 58*kpx '+t.font; ctx.font='bold '+(58*k)+'px '+t.font;
+    ctx.fillText('দাওয়াতনামা',cx,y); y+=82*k;
+  }
+  /* huge gold-gradient headline with stroke + shadow */
+  var titleSize=(wide?72:88)*k;
+  ctx.font='bold '+titleSize+'px '+t.font;
+  while(ctx.measureText(title).width>W-190*k && titleSize>58*k){ titleSize-=4*k; ctx.font='bold '+titleSize+'px '+t.font; }
+  var lines=wrapText(ctx,title,W-200*k);
+  while(lines.length>2 && titleSize>44*k){ titleSize-=8*k; ctx.font='bold '+titleSize+'px '+t.font; lines=wrapText(ctx,title,W-200*k); }
+  ctx.save();
+  var tg=ctx.createLinearGradient(0,y-titleSize/2,0,y+titleSize*lines.length);
+  tg.addColorStop(0,t.accent2); tg.addColorStop(0.55,t.accent); tg.addColorStop(1,t.light?'#6e0f28':'#fff3c4');
+  ctx.fillStyle=tg; ctx.strokeStyle=t.light?'rgba(58,36,5,0.85)':'rgba(0,0,0,0.75)';
+  ctx.lineWidth=3*k; ctx.shadowColor='rgba(0,0,0,0.55)'; ctx.shadowBlur=12*k; ctx.shadowOffsetY=5*k;
+  lines.forEach(function(l){ ctx.strokeText(l,cx,y); ctx.fillText(l,cx,y); y+=titleSize*1.18; });
+  ctx.restore();
+  y+=10*k;
+  /* ornament divider */
+  ctx.save(); ctx.strokeStyle=t.accent; ctx.lineWidth=3*k;
+  ctx.beginPath(); ctx.moveTo(cx-260*k,y); ctx.lineTo(cx-40*k,y); ctx.moveTo(cx+40*k,y); ctx.lineTo(cx+260*k,y); ctx.stroke();
+  ctx.fillStyle=t.accent; ctx.beginPath();
+  ctx.moveTo(cx,y-16*k); ctx.lineTo(cx+20*k,y); ctx.lineTo(cx,y+16*k); ctx.lineTo(cx-20*k,y); ctx.closePath(); ctx.fill();
+  ctx.restore(); y+=48*k;
+  ctx.save();
+  ctx.fillStyle=t.text; ctx.font='bold '+(wide?42:50)*k+'px HindSiliguri';
+  ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=8*k; ctx.shadowOffsetY=3*k;
+  y=drawLines(ctx,org,cx,y,W-220*k,(wide?50:58)*k); ctx.restore();
+  y+=20*k;
+  ribbon(ctx,cx,y,Math.min(W-240*k,880*k),(wide?66:78)*k,
+    bnDateStr(dateVal)+(time?' · '+time:''),t,k);
+  y+=(wide?58:68)*k;
+  var hj=hijriStr(dateVal);
+  if(hj && !wide){
+    ctx.fillStyle=t.sub; ctx.font='600 '+36*k+'px HindSiliguri';
+    ctx.fillText(hj,cx,y); y+=50*k;
+  }
+  ctx.save();
+  ctx.fillStyle=t.text; ctx.font='bold '+(wide?40:48)*k+'px HindSiliguri';
+  ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=7*k;
+  y=drawLines(ctx,'স্থান: '+place,cx,y,W-220*k,(wide?48:58)*k); ctx.restore();
+  y+=22*k;
+  if(posterType==='count'){
+    var days=Math.max(0,Math.ceil((dateVal-new Date())/86400000));
+    ctx.save(); ctx.fillStyle=t.accent; ctx.font='bold '+300*k+'px '+t.font;
+    ctx.shadowColor='rgba(0,0,0,0.55)'; ctx.shadowBlur=16*k; ctx.shadowOffsetY=6*k;
+    ctx.fillText(bnNum(days),cx,y+150*k); ctx.restore();
+    ctx.fillStyle=t.text; ctx.font='bold '+72*k+'px HindSiliguri';
+    ctx.fillText('দিন বাকি',cx,y+330*k); y+=420*k;
+  } else if(!wide){
+    if(photoMode==='photo'){
+      var r=100*k, photoCx=(t.layout==='split'? cx-265*k : cx);
+      var textCx=(t.layout==='split'? cx+185*k : cx);
+      photoCircle(ctx,posterPhoto,photoCx,y+r-10*k,r,t,k);
+      if(t.layout==='split'){
+        var sy=y+30*k;
+        sy=roleBlock(ctx,textCx,sy,'প্রধান অতিথি',$('pGuest').value,t,k,560*k,false);
+        sy=roleBlock(ctx,textCx,sy,'প্রধান বক্তা',$('pSpeaker').value,t,k,560*k,false);
+        y=Math.max(y+2*r+30*k,sy);
+      }else{
+        y+=2*r+40*k;
+        var y1=roleBlock(ctx,cx-262*k,y,'প্রধান অতিথি',$('pGuest').value,t,k,500*k,false);
+        var y2=roleBlock(ctx,cx+262*k,y,'প্রধান বক্তা',$('pSpeaker').value,t,k,500*k,false);
+        y=Math.max(y1,y2);
+      }
+    }else{
+      y=roleBlock(ctx,cx,y,'প্রধান অতিথি',$('pGuest').value,t,k,W-240*k,true);
+      y=roleBlock(ctx,cx,y,'প্রধান বক্তা',$('pSpeaker').value,t,k,W-240*k,true);
+    }
+    var guests=$('pSpeakers').value.split('\n').filter(function(s){return s.trim();});
+    if(guests.length){
+      ctx.save(); ctx.fillStyle=t.text; ctx.font='bold '+44*k+'px HindSiliguri';
+      ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=6*k;
+      y=drawLines(ctx,'আমন্ত্রিত মেহমান: '+guests.join('  ·  '),cx,y+6*k,W-220*k,54*k); ctx.restore(); y+=8*k;
+    }
+    var chair=$('pChair').value, qerat=$('pQerat').value;
+    if(chair.trim()||qerat.trim()){
+      ctx.save(); ctx.fillStyle=t.text; ctx.font='600 '+38*k+'px HindSiliguri';
+      ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=6*k;
+      var parts=[];
+      if(chair.trim()) parts.push('সভাপতি: '+chair);
+      if(qerat.trim()) parts.push('ক্বেরাত: '+qerat);
+      y=drawLines(ctx,parts.join('   |   '),cx,y+8*k,W-220*k,50*k); ctx.restore();
+    }
+  }
+  /* footer strip */
+  var fh=(wide?70:92)*k;
+  ctx.save();
+  ctx.fillStyle=t.ribbon; ctx.fillRect(46*k,H-46*k-fh,W-92*k,fh);
+  ctx.strokeStyle=t.accent; ctx.lineWidth=3*k; ctx.strokeRect(46*k,H-46*k-fh,W-92*k,fh);
+  ctx.fillStyle='#ffffff';
+  var foot='আরোজগুজার: '+$('pContact').value;
+  if($('pPhone').value.trim()) foot+='  ·  '+$('pPhone').value.trim();
+  var footSize=(wide?36:44)*k;
+  ctx.font='bold '+footSize+'px HindSiliguri';
+  while(ctx.measureText(foot).width>W-160*k && footSize>22*k){ footSize-=2*k; ctx.font='bold '+footSize+'px HindSiliguri'; }
+  ctx.fillText(foot,cx,H-46*k-fh/2+2*k);
+  ctx.restore();
+  var qrText=$('pQr').value.trim();
+  if(qrText) drawQr(ctx,qrText,W-240*k,H-46*k-fh-190*k,160*k);
+}
+$('btnPoster').addEventListener('click',function(){
+  drawPoster();
+  try{
+    var info={title:$('pTitle').value,org:$('pOrg').value,place:$('pPlace').value,
+      guest:$('pGuest').value,speaker:$('pSpeaker').value,speakers:$('pSpeakers').value,
+      chair:$('pChair').value,qerat:$('pQerat').value,contact:$('pContact').value,phone:$('pPhone').value};
+    localStorage.setItem('ms_last_mahfil',JSON.stringify(info));
+  }catch(e){}
+  histAdd('poster',$('pTitle').value+' ('+DESIGNS[designIdx].name+')');
+  toast('পোস্টার তৈরি হয়েছে — নিচে দেখুন, পছন্দ না হলে ডিজাইন বদলাও চাপুন');
+});
+function posterBlob(){ return new Promise(function(res){ $('posterCanvas').toBlob(res,'image/png'); }); }
+$('btnPosterDl').addEventListener('click',function(){ posterBlob().then(function(b){ saveBlob(b,'mahfil-poster.png'); }); });
+$('btnPosterShare').addEventListener('click',function(){ posterBlob().then(function(b){ shareBlob(b,'mahfil-poster.png','Mahfil Studio পোস্টার'); }); });
+$('btnPosterPrint').addEventListener('click',function(){
+  posterBlob().then(function(b){
+    var url=URL.createObjectURL(b);
+    var w=window.open('','_blank');
+    if(!w){ saveBlob(b,'mahfil-poster.png'); toast('PNG সেভ হয়েছে — সেখান থেকে প্রিন্ট করুন'); return; }
+    w.document.write('<html><head><title>Mahfil Studio Poster</title></head><body style="margin:0"><img src="'+url+'" style="width:100%" onload="window.print()"></body></html>');
+    w.document.close();
+  });
+});
+try{
+  var last=JSON.parse(localStorage.getItem('ms_last_mahfil')||'null');
+  if(last){
+    if(last.title)$('pTitle').value=last.title; if(last.org)$('pOrg').value=last.org;
+    if(last.place)$('pPlace').value=last.place; if(last.guest)$('pGuest').value=last.guest;
+    if(last.speaker)$('pSpeaker').value=last.speaker; if(last.speakers)$('pSpeakers').value=last.speakers;
+    if(last.chair)$('pChair').value=last.chair; if(last.qerat)$('pQerat').value=last.qerat;
+    if(last.contact)$('pContact').value=last.contact; if(last.phone)$('pPhone').value=last.phone;
+  }
+}catch(e){}
+if(document.fonts && document.fonts.load){
+  Promise.all(['SmoroneAbir','Chayalipi','Galada','Bornomala','HindSiliguri'].map(function(f){
+    return document.fonts.load('bold 60px '+f).catch(function(){});
+  })).then(drawPoster);
+  setTimeout(drawPoster,1200);
+} else drawPoster();
+
+
+</script>
+<script>
+'use strict';
+/* ================= SCRIPT + RECORDER ================= */
+var audioCtx=null;
+function getCtx(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
+
+$('btnScript').addEventListener('click',function(){
+  var d=$('sDate').value?new Date($('sDate').value+'T12:00:00'):new Date();
+  var txt='আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ। সম্মানিত এলাকাবাসী! আপনাদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী '+
+    bnDateStr(d)+' তারিখে '+$('sPlace').value+'-এ অনুষ্ঠিত হতে যাচ্ছে '+$('sName').value+'। '+
+    'উক্ত মাহফিলে তাশরিফ আনবেন '+$('sSpeakers').value+'। '+
+    'উক্ত মাহফিলে আপনারা সবাই আমন্ত্রিত। দলে দলে যোগদান করে মাহফিলকে সাফল্যমণ্ডিত করুন। '+
+    'আবারও বলছি, আগামী '+bnDateStr(d)+', '+$('sPlace').value+' — '+$('sName').value+'। সবাইকে আসার জন্য বিশেষভাবে অনুরোধ করা হলো।';
+  $('sText').value=txt;
+  $('teleInner').textContent=txt;
+  toast('ঘোষণার লেখা তৈরি হয়েছে');
+});
+$('sText').addEventListener('input',function(){ $('teleInner').textContent=this.value; });
+
+var mediaRec=null, recChunks=[], recStream=null, recStart=0, recTimerInt=null, recPausedMs=0, recPauseAt=0;
+var currentBuffer=null, processedBuffer=null, processedBlob=null;
+
+function fmtTime(s){ s=Math.floor(s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function recElapsed(){ return (Date.now()-recStart-recPausedMs)/1000; }
+
+$('btnRec').addEventListener('click',function(){
+  if(mediaRec && mediaRec.state!=='inactive') return;
+  if(!$('sText').value.trim()) $('btnScript').click();
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+  .then(function(stream){
+    recStream=stream; recChunks=[];
+    var mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':
+               (MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'');
+    mediaRec = mime? new MediaRecorder(stream,{mimeType:mime}) : new MediaRecorder(stream);
+    mediaRec.ondataavailable=function(e){ if(e.data.size) recChunks.push(e.data); };
+    mediaRec.onstop=onRecStop;
+    mediaRec.start(500);
+    recStart=Date.now(); recPausedMs=0;
+    $('btnRec').classList.add('recording'); $('btnRec').textContent='🔴 চলছে';
+    $('btnRecPause').disabled=false; $('btnRecStop').disabled=false;
+    var teleH=Math.max(0,$('teleInner').scrollHeight-140);
+    recTimerInt=setInterval(function(){
+      var el=recElapsed(); $('recTimer').textContent=fmtTime(el);
+      var p=Math.min(1,el/75);
+      $('teleInner').style.transform='translateY('+(-teleH*p)+'px)';
+    },250);
+  }).catch(function(e){ toast('মাইক্রোফোনের অনুমতি পাওয়া যায়নি — সেটিংস থেকে অনুমতি দিন'); });
+});
+$('btnRecPause').addEventListener('click',function(){
+  if(!mediaRec) return;
+  if(mediaRec.state==='recording'){ mediaRec.pause(); recPauseAt=Date.now(); this.textContent='▶️ আবার চালু'; }
+  else if(mediaRec.state==='paused'){ mediaRec.resume(); recPausedMs+=Date.now()-recPauseAt; this.textContent='⏸️ বিরতি'; }
+});
+$('btnRecStop').addEventListener('click',function(){ if(mediaRec&&mediaRec.state!=='inactive') mediaRec.stop(); });
+function onRecStop(){
+  clearInterval(recTimerInt);
+  if(recStream) recStream.getTracks().forEach(function(t){t.stop();});
+  $('btnRec').classList.remove('recording'); $('btnRec').textContent='● রেকর্ড';
+  $('btnRecPause').disabled=true; $('btnRecStop').disabled=true; $('btnRecPause').textContent='⏸️ বিরতি';
+  $('teleInner').style.transform='translateY(0)';
+  var blob=new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'});
+  var prev=$('recPreview'); prev.src=URL.createObjectURL(blob); prev.style.display='block';
+  decodeBlob(blob).then(function(buf){
+    currentBuffer=buf; processedBuffer=null; processedBlob=null; drawWave(); histAdd('audio','রেকর্ডিং '+fmtTime(buf.duration));
+    toast('রেকর্ডিং শেষ — অডিও ট্যাবে এনহ্যান্স করুন');
+    gotoTab('audio');
+  }).catch(function(){ toast('রেকর্ডিং পড়া যায়নি'); });
+}
+function decodeBlob(blob){
+  return blob.arrayBuffer().then(function(ab){ return getCtx().decodeAudioData(ab); });
+}
+function decodeFile(file){ return file.arrayBuffer().then(function(ab){ return getCtx().decodeAudioData(ab); }); }
+
+/* ---------- live echo ---------- */
+var liveNodes=null;
+$('btnLive').addEventListener('click',function(){
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+  .then(function(stream){
+    var ctx=getCtx(), src=ctx.createMediaStreamSource(stream);
+    var lp=LIVE_PRESETS[livePreset]; var delay=ctx.createDelay(1); delay.delayTime.value=lp.delay;
+    var fb=ctx.createGain(); fb.gain.value=lp.fb;
+    var wet=ctx.createGain(); wet.gain.value=$('liveEchoAmt').value/100*0.8;
+    var conv=ctx.createConvolver(); conv.buffer=impulse(ctx,lp.dur,2.4);
+    var rev=ctx.createGain(); rev.gain.value=lp.rev;
+    src.connect(ctx.destination);
+    src.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(ctx.destination);
+    src.connect(conv); conv.connect(rev); rev.connect(ctx.destination);
+    liveNodes={stream:stream,src:src,wet:wet,applyPreset:function(p){ delay.delayTime.value=p.delay; fb.gain.value=p.fb; rev.gain.value=p.rev; wet.gain.value=p.echo/100*0.8; }};
+    $('btnLive').disabled=true; $('btnLiveStop').disabled=false;
+    toast('লাইভ ইকো চালু — হেডফোনে শুনুন');
+  }).catch(function(){ toast('মাইক্রোফোনের অনুমতি পাওয়া যায়নি'); });
+});
+$('liveEchoAmt').addEventListener('input',function(){ if(liveNodes) liveNodes.wet.gain.value=this.value/100*0.8; });
+$('btnLiveStop').addEventListener('click',function(){
+  if(liveNodes){ liveNodes.stream.getTracks().forEach(function(t){t.stop();}); try{liveNodes.src.disconnect();}catch(e){} liveNodes=null; }
+  $('btnLive').disabled=false; $('btnLiveStop').disabled=true;
+});
+function impulse(ctx,dur,decay){
+  var rate=ctx.sampleRate,len=rate*dur,buf=ctx.createBuffer(2,len,rate);
+  for(var ch=0;ch<2;ch++){ var d=buf.getChannelData(ch);
+    for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay); }
+  return buf;
+}
+
+/* ================= AUDIO EDIT ================= */
+$('aFile').addEventListener('change',function(){
+  var f=this.files[0]; if(!f) return;
+  decodeFile(f).then(function(buf){ currentBuffer=buf; processedBuffer=null; processedBlob=null; drawWave(); toast('অডিও লোড হয়েছে: '+fmtTime(buf.duration)); })
+  .catch(function(){ toast('এই অডিও ফাইল পড়া যায়নি'); });
+});
+function drawWave(){
+  var cv=$('waveCanvas'),ctx=cv.getContext('2d');
+  ctx.fillStyle='#1c0510'; ctx.fillRect(0,0,cv.width,cv.height);
+  if(!currentBuffer){ ctx.fillStyle='#d9b8c6'; ctx.font='28px HindSiliguri'; ctx.textAlign='center';
+    ctx.fillText('অডিও লোড হলে এখানে দেখা যাবে',cv.width/2,cv.height/2); return; }
+  var d=currentBuffer.getChannelData(0), step=Math.floor(d.length/cv.width)||1;
+  ctx.fillStyle='#d4af37';
+  for(var x=0;x<cv.width;x++){
+    var max=0; for(var i=0;i<step;i+=Math.max(1,step>>4)){ var v=Math.abs(d[x*step+i]||0); if(v>max)max=v; }
+    var h=Math.max(2,max*cv.height*0.92);
+    ctx.fillRect(x,(cv.height-h)/2,1,h);
+  }
+  var dur=currentBuffer.duration, ts=parseFloat($('trimStart').value)||0, te=parseFloat($('trimEnd').value)||0;
+  ctx.fillStyle='rgba(224,38,74,0.35)';
+  if(ts>0) ctx.fillRect(0,0,ts/dur*cv.width,cv.height);
+  if(te>0&&te<dur) ctx.fillRect(te/dur*cv.width,0,cv.width,cv.height);
+}
+['trimStart','trimEnd'].forEach(function(id){ $(id).addEventListener('input',drawWave); });
+drawWave();
+
+var PRESETS={
+  miking:{echo:35,rev:40,bass:55,clar:55,vol:100},
+  waz:{echo:22,rev:55,bass:60,clar:50,vol:100},
+  gojol:{echo:45,rev:65,bass:45,clar:60,vol:100},
+  azan:{echo:55,rev:75,bass:50,clar:55,vol:105},
+  plain:{echo:0,rev:8,bass:50,clar:50,vol:100}
+};
+document.querySelectorAll('#presets .chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#presets .chip').forEach(function(x){x.classList.remove('sel');});
+    c.classList.add('sel');
+    var p=PRESETS[c.dataset.p];
+    $('slEcho').value=p.echo; $('slRev').value=p.rev; $('slBass').value=p.bass;
+    $('slClar').value=p.clar; $('slVol').value=p.vol; syncSliderLabels();
+  });
+});
+function syncSliderLabels(){
+  $('vEcho').textContent='('+$('slEcho').value+'%)'; $('vRev').textContent='('+$('slRev').value+'%)';
+  $('vBass').textContent='('+$('slBass').value+'%)'; $('vClar').textContent='('+$('slClar').value+'%)';
+  $('vVol').textContent='('+$('slVol').value+'%)';
+}
+['slEcho','slRev','slBass','slClar','slVol'].forEach(function(id){ $(id).addEventListener('input',syncSliderLabels); });
+syncSliderLabels();
+
+function noiseGate(buffer, threshold){
+  var out=getCtx().createBuffer(buffer.numberOfChannels,buffer.length,buffer.sampleRate);
+  for(var ch=0;ch<buffer.numberOfChannels;ch++){
+    var d=buffer.getChannelData(ch), o=out.getChannelData(ch), env=0;
+    var atk=0.002, rel=0.0004;
+    for(var i=0;i<d.length;i++){
+      var a=Math.abs(d[i]);
+      env += (a>env? atk*(a-env)*50 : rel*(a-env)*50);
+      var g = env<threshold? Math.max(0.08, env/threshold*0.5) : 1;
+      o[i]=d[i]*g;
+    }
+  }
+  return out;
+}
+function sliceBuffer(buffer,start,end){
+  var rate=buffer.sampleRate, s=Math.floor(start*rate), e=Math.min(buffer.length,Math.floor(end*rate));
+  if(e<=s) e=buffer.length;
+  var out=getCtx().createBuffer(buffer.numberOfChannels,e-s,rate);
+  for(var ch=0;ch<buffer.numberOfChannels;ch++)
+    out.getChannelData(ch).set(buffer.getChannelData(ch).subarray(s,e));
+  return out;
+}
+function concatBuffers(list, fadeSec){
+  var rate=list[0].sampleRate, chans=2, total=0;
+  list.forEach(function(b){ total+=b.length; });
+  var out=getCtx().createBuffer(chans,total,rate), off=0;
+  list.forEach(function(b){
+    for(var ch=0;ch<chans;ch++){
+      var src=b.getChannelData(Math.min(ch,b.numberOfChannels-1));
+      var dst=out.getChannelData(ch), fade=Math.floor(fadeSec*rate);
+      for(var i=0;i<b.length;i++){
+        var g=1;
+        if(i<fade) g=i/fade; if(i>b.length-fade) g=Math.min(g,(b.length-i)/fade);
+        dst[off+i]=src[i]*g;
+      }
+    }
+    off+=b.length;
+  });
+  return out;
+}
+/* ---------- pro audio upgrade ---------- */
+var revType='mosque', undoStack=[];
+document.querySelectorAll('#revTypes .chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#revTypes .chip').forEach(function(x){x.classList.remove('sel');});
+    c.classList.add('sel'); revType=c.dataset.r;
+  });
+});
+function syncNoiseLabel(){ $('vNoise').textContent='('+$('slNoise').value+'%)'; }
+$('slNoise').addEventListener('input',syncNoiseLabel); syncNoiseLabel();
+
+var LIVE_PRESETS={
+  miking:{echo:45,delay:0.28,fb:0.42,rev:0.35,dur:2.2},
+  waz:{echo:30,delay:0.24,fb:0.32,rev:0.55,dur:3.0},
+  gojol:{echo:55,delay:0.32,fb:0.5,rev:0.65,dur:3.4},
+  azan:{echo:70,delay:0.38,fb:0.58,rev:0.8,dur:4.2},
+  grave:{echo:35,delay:0.22,fb:0.3,rev:0.45,dur:2.6}
+};
+var livePreset='miking';
+document.querySelectorAll('#livePresets .chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#livePresets .chip').forEach(function(x){x.classList.remove('sel');});
+    c.classList.add('sel'); livePreset=c.dataset.lp;
+    $('liveEchoAmt').value=LIVE_PRESETS[livePreset].echo;
+    if(liveNodes && liveNodes.applyPreset) liveNodes.applyPreset(LIVE_PRESETS[livePreset]);
+    toast('লাইভ প্রিসেট: '+c.textContent);
+  });
+});
+
+function removeSilence(buffer, threshold){
+  var rate=buffer.sampleRate, d=buffer.getChannelData(0);
+  var win=Math.floor(rate*0.05), keep=[];
+  for(var i=0;i<d.length;i+=win){
+    var max=0;
+    for(var j=i;j<Math.min(d.length,i+win);j++){ var a=Math.abs(d[j]); if(a>max)max=a; }
+    if(max>threshold) keep.push([i,Math.min(d.length,i+win)]);
+  }
+  if(!keep.length) return buffer;
+  var merged=[keep[0]];
+  for(var k=1;k<keep.length;k++){
+    var last=merged[merged.length-1];
+    if(keep[k][0]-last[1]<=rate*0.35) last[1]=keep[k][1]; else merged.push(keep[k]);
+  }
+  var total=0; merged.forEach(function(s){ total+=s[1]-s[0]; });
+  var out=getCtx().createBuffer(buffer.numberOfChannels,total,rate), off=0;
+  merged.forEach(function(s){
+    for(var ch=0;ch<buffer.numberOfChannels;ch++)
+      out.getChannelData(ch).set(buffer.getChannelData(ch).subarray(s[0],s[1]),off);
+    off+=s[1]-s[0];
+  });
+  return out;
+}
+function resampleBuffer(buffer, rateFactor){
+  if(Math.abs(rateFactor-1)<0.01) return Promise.resolve(buffer);
+  var off=new OfflineAudioContext(2,Math.ceil(buffer.duration/rateFactor*buffer.sampleRate),buffer.sampleRate);
+  var src=off.createBufferSource(); src.buffer=buffer; src.playbackRate.value=rateFactor;
+  src.connect(off.destination); src.start();
+  return off.startRendering();
+}
+function applyFades(buffer, fadeIn, fadeOut){
+  var rate=buffer.sampleRate, out=getCtx().createBuffer(buffer.numberOfChannels,buffer.length,rate);
+  var fi=Math.floor(fadeIn*rate), fo=Math.floor(fadeOut*rate);
+  for(var ch=0;ch<buffer.numberOfChannels;ch++){
+    var d=buffer.getChannelData(ch), o=out.getChannelData(ch);
+    for(var i=0;i<d.length;i++){
+      var g=1;
+      if(fi>0&&i<fi) g=i/fi;
+      if(fo>0&&i>d.length-fo) g=Math.min(g,(d.length-i)/fo);
+      o[i]=d[i]*g;
+    }
+  }
+  return out;
+}
+function normalizeBuffer(buffer, targetDb){
+  var peak=0;
+  for(var ch=0;ch<buffer.numberOfChannels;ch++){
+    var d=buffer.getChannelData(ch);
+    for(var i=0;i<d.length;i++){ var a=Math.abs(d[i]); if(a>peak)peak=a; }
+  }
+  if(peak<0.001) return buffer;
+  var target=Math.pow(10,targetDb/20), g=target/peak;
+  var out=getCtx().createBuffer(buffer.numberOfChannels,buffer.length,buffer.sampleRate);
+  for(var c=0;c<buffer.numberOfChannels;c++){
+    var src=buffer.getChannelData(c), dst=out.getChannelData(c);
+    for(var j=0;j<src.length;j++) dst[j]=Math.max(-1,Math.min(1,src[j]*g));
+  }
+  return out;
+}
+var REV_PARAMS={mosque:{dur:3.2,decay:2.2},hall:{dur:2.4,decay:2.6},room:{dur:0.9,decay:3.2},stadium:{dur:4.6,decay:1.7}};
+
+function processBufferPro(buffer){
+  var rate=buffer.sampleRate;
+  var off=new OfflineAudioContext(2, Math.ceil((buffer.duration+3)*rate), rate);
+  var src=off.createBufferSource(); src.buffer=buffer;
+  var node=src;
+  var hp=off.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=75;
+  node.connect(hp); node=hp;
+  if($('chkHum').checked){
+    [50,100,150].forEach(function(f){
+      var notch=off.createBiquadFilter(); notch.type='notch'; notch.frequency.value=f; notch.Q.value=18;
+      node.connect(notch); node=notch;
+    });
+  }
+  if($('chkDeess').checked){
+    var de=off.createBiquadFilter(); de.type='peaking'; de.frequency.value=6500; de.Q.value=1.4; de.gain.value=-5;
+    node.connect(de); node=de;
+  }
+  [60,250,1000,4000,12000].forEach(function(f,i){
+    var eq=off.createBiquadFilter(); eq.type='peaking'; eq.frequency.value=f; eq.Q.value=0.9;
+    eq.gain.value=parseFloat($('eq'+i).value)||0;
+    node.connect(eq); node=eq;
+  });
+  var bass=off.createBiquadFilter(); bass.type='lowshelf'; bass.frequency.value=180;
+  bass.gain.value=($('slBass').value-50)/50*9; node.connect(bass); node=bass;
+  var clar=off.createBiquadFilter(); clar.type='peaking'; clar.frequency.value=3200; clar.Q.value=0.8;
+  clar.gain.value=($('slClar').value-50)/50*8; node.connect(clar); node=clar;
+  var chorusAmt=$('slChorus').value/100;
+  if(chorusAmt>0.01){
+    var dry=off.createGain(); dry.gain.value=1-chorusAmt*0.4;
+    var cd=off.createDelay(0.05); cd.delayTime.value=0.018;
+    var lfo=off.createOscillator(); lfo.frequency.value=0.7;
+    var lfoG=off.createGain(); lfoG.gain.value=0.006;
+    lfo.connect(lfoG); lfoG.connect(cd.delayTime); lfo.start();
+    var cwet=off.createGain(); cwet.gain.value=chorusAmt*0.6;
+    var mix=off.createGain();
+    node.connect(dry); dry.connect(mix);
+    node.connect(cd); cd.connect(cwet); cwet.connect(mix);
+    node=mix;
+  }
+  var comp=off.createDynamicsCompressor();
+  comp.threshold.value=-20; comp.ratio.value=5; comp.attack.value=0.004; comp.release.value=0.22;
+  node.connect(comp);
+  var limiter=off.createDynamicsCompressor();
+  limiter.threshold.value=-3; limiter.ratio.value=20; limiter.attack.value=0.001; limiter.release.value=0.12;
+  var master=off.createGain(); master.gain.value=$('slVol').value/100;
+  comp.connect(limiter); limiter.connect(master);
+  var wideAmt=$('slWide').value/100;
+  if(wideAmt>0.01 && buffer.numberOfChannels>1){
+    var split=off.createChannelSplitter(2), merge=off.createChannelMerger(2);
+    var lGain=off.createGain(), rGain=off.createGain(), crossL=off.createGain(), crossR=off.createGain();
+    lGain.gain.value=1; rGain.gain.value=1;
+    crossL.gain.value=-wideAmt*0.45; crossR.gain.value=-wideAmt*0.45;
+    master.connect(split);
+    split.connect(lGain,0); split.connect(crossR,0);
+    split.connect(rGain,1); split.connect(crossL,1);
+    lGain.connect(merge,0,0); crossL.connect(merge,0,0);
+    rGain.connect(merge,0,1); crossR.connect(merge,0,1);
+    merge.connect(off.destination);
+  }else{
+    master.connect(off.destination);
+  }
+  var echoAmt=$('slEcho').value/100, revAmt=$('slRev').value/100;
+  if(echoAmt>0.01){
+    var delay=off.createDelay(1); delay.delayTime.value=($('slEchoTime').value||270)/1000;
+    var fb=off.createGain(); fb.gain.value=($('slEchoFb').value||38)/100;
+    var wet=off.createGain(); wet.gain.value=echoAmt*0.55;
+    comp.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(master);
+  }
+  if(revAmt>0.01){
+    var rp=REV_PARAMS[revType]||REV_PARAMS.mosque;
+    var conv=off.createConvolver(); conv.buffer=impulse(off,rp.dur,rp.decay);
+    var rwet=off.createGain(); rwet.gain.value=revAmt*0.6;
+    comp.connect(conv); conv.connect(rwet); rwet.connect(master);
+  }
+  src.start();
+  return off.startRendering();
+}
+
+function bufferToWav(buffer){
+  var chans=Math.min(2,buffer.numberOfChannels), rate=buffer.sampleRate, len=buffer.length;
+  var bytes=44+len*chans*2, ab=new ArrayBuffer(bytes), v=new DataView(ab);
+  function wstr(off,s){ for(var i=0;i<s.length;i++) v.setUint8(off+i,s.charCodeAt(i)); }
+  wstr(0,'RIFF'); v.setUint32(4,bytes-8,true); wstr(8,'WAVEfmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,chans,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*chans*2,true);
+  v.setUint16(32,chans*2,true); v.setUint16(34,16,true); wstr(36,'data');
+  v.setUint32(40,len*chans*2,true);
+  var off=44, data=[];
+  for(var ch=0;ch<chans;ch++) data.push(buffer.getChannelData(ch));
+  for(var i=0;i<len;i++) for(var c=0;c<chans;c++){
+    var s=Math.max(-1,Math.min(1,data[c][i]));
+    v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true); off+=2;
+  }
+  return new Blob([ab],{type:'audio/wav'});
+}
+
+$('btnProcess').addEventListener('click',function(){
+  if(!currentBuffer){ toast('আগে রেকর্ড করুন বা অডিও ফাইল বেছে নিন'); return; }
+  var btn=this; btn.disabled=true; btn.textContent='তৈরি হচ্ছে…';
+  var ts=parseFloat($('trimStart').value)||0, te=parseFloat($('trimEnd').value)||0;
+  var work=sliceBuffer(currentBuffer,ts,te>0?te:currentBuffer.duration);
+  var ns=$('slNoise').value/100; if(ns>0.02) work=noiseGate(work,0.004+ns*0.03);
+  if(window._noiseProfile && ns>0.02 && work.duration<=900) work=spectralSubtract(work,window._noiseProfile,ns);
+  if($('chkSilence').checked) work=removeSilence(work,0.01);
+  undoStack.push(currentBuffer); $('btnUndo').disabled=false;
+  var pitchF=$('slPitch').value/100, speedF=$('slSpeed').value/100;
+  var jobs=[resampleBuffer(work,pitchF*speedF).then(function(b){ return processBufferPro(b); })];
+  var beforeF=$('gojolBefore').files[0], afterF=$('gojolAfter').files[0], bgF=$('bgAudio').files[0];
+  Promise.all([
+    jobs[0],
+    beforeF?decodeFile(beforeF):Promise.resolve(null),
+    afterF?decodeFile(afterF):Promise.resolve(null),
+    bgF?decodeFile(bgF):Promise.resolve(null)
+  ]).then(function(r){
+    var main=r[0], parts=[];
+    if(r[1]) parts.push(r[1]);
+    parts.push(main);
+    if(r[2]) parts.push(r[2]);
+    var joined=parts.length>1?concatBuffers(parts,0.6):main;
+    if(r[3]){
+      var rate=joined.sampleRate, bg=r[3];
+      var mixed=getCtx().createBuffer(2,joined.length,rate);
+      for(var ch=0;ch<2;ch++){
+        var dst=mixed.getChannelData(ch), src=joined.getChannelData(Math.min(ch,joined.numberOfChannels-1));
+        var bgd=bg.getChannelData(Math.min(ch,bg.numberOfChannels-1));
+        for(var i=0;i<joined.length;i++) dst[i]=src[i]+bgd[i%bg.length]*0.10;
+      }
+      joined=mixed;
+    }
+    joined=applyFades(joined,parseFloat($('fadeIn').value)||0,parseFloat($('fadeOut').value)||0);
+    if($('chkNormalize').checked) joined=normalizeBuffer(joined,-1);
+    processedBuffer=joined;
+    processedBlob=bufferToWav(joined);
+    var prev=$('outPreview'); prev.src=URL.createObjectURL(processedBlob); prev.style.display='block';
+    $('btnAudioDl').disabled=false; $('btnAudioShare').disabled=false;
+    histAdd('audio','এনহ্যান্স করা মাইকিং '+fmtTime(joined.duration));
+    toast('অডিও তৈরি হয়েছে — শুনে দেখুন');
+  }).catch(function(e){ toast('অডিও তৈরি হয়নি: '+(e&&e.message||e)); })
+  .then(function(){ btn.disabled=false; btn.textContent='✨ এনহ্যান্স করে তৈরি করুন'; });
+});
+
+$('btnOneTap').addEventListener('click',function(){
+  $('slNoise').value=70; syncNoiseLabel();
+  $('chkDeess').checked=true; $('chkHum').checked=true; $('chkNormalize').checked=true;
+  $('eq0').value=4; $('eq1').value=1; $('eq2').value=0; $('eq3').value=3; $('eq4').value=2;
+  $('slEcho').value=30; $('slRev').value=38; $('slBass').value=58; $('slClar').value=62; $('slVol').value=105;
+  syncSliderLabels();
+  toast('এক ট্যাপে এনহ্যান্স সেট হয়েছে — তৈরি হচ্ছে');
+  $('btnProcess').click();
+});
+$('btnUndo').addEventListener('click',function(){
+  var prev=undoStack.pop();
+  if(prev){ currentBuffer=prev; drawWave(); toast('আগের অডিওতে ফিরে গেছেন'); }
+  $('btnUndo').disabled=!undoStack.length;
+});
+$('btnAudioDl').addEventListener('click',function(){ if(processedBlob) saveBlob(processedBlob,'mahfil-miking.wav'); });
+$('btnAudioShare').addEventListener('click',function(){ if(processedBlob) shareBlob(processedBlob,'mahfil-miking.wav','Mahfil Studio মাইকিং'); });
+
+/* ---------- auto repeat ---------- */
+var repeatTimer=null, wakeLock=null;
+$('btnRepeat').addEventListener('click',function(){
+  var buf=processedBuffer||currentBuffer;
+  if(!buf){ toast('আগে অডিও তৈরি করুন'); return; }
+  var gap=Math.max(0,parseFloat($('repeatGap').value)||0);
+  var audio=$('outPreview');
+  audio.src=URL.createObjectURL(bufferToWav(buf));
+  audio.style.display='block';
+  function play(){ audio.currentTime=0; audio.play().catch(function(){}); }
+  audio.onended=function(){ repeatTimer=setTimeout(play,gap*1000); };
+  play();
+  if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(w){wakeLock=w;}).catch(function(){});
+  $('btnRepeat').disabled=true; $('btnRepeatStop').disabled=false;
+  toast('অটো রিপিট চালু হয়েছে');
+});
+$('btnRepeatStop').addEventListener('click',function(){
+  clearTimeout(repeatTimer); var a=$('outPreview'); a.onended=null; a.pause();
+  if(wakeLock){ wakeLock.release().catch(function(){}); wakeLock=null; }
+  $('btnRepeat').disabled=false; $('btnRepeatStop').disabled=true;
+});
+
+/* ---------- split bayan ---------- */
+$('btnSplit').addEventListener('click',function(){
+  var buf=processedBuffer||currentBuffer;
+  if(!buf){ toast('আগে বয়ান রেকর্ড বা অডিও লোড করুন'); return; }
+  var part=600, n=Math.ceil(buf.duration/part), i=0;
+  toast('মোট '+bnNum(n)+'টি অংশ ডাউনলোড হবে');
+  (function next(){
+    if(i>=n) return;
+    var seg=sliceBuffer(buf,i*part,Math.min(buf.duration,(i+1)*part));
+    saveBlob(bufferToWav(seg),'bayan-part-'+(i+1)+'.wav');
+    i++; setTimeout(next,900);
+  })();
+});
+
+/* ---------- sound board chime ---------- */
+$('btnChime').addEventListener('click',function(){
+  var ctx=getCtx(), t=ctx.currentTime;
+  [880,1318].forEach(function(f,i){
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t+i*0.35);
+    g.gain.exponentialRampToValueAtTime(0.35,t+i*0.35+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.35+1.4);
+    o.connect(g); g.connect(ctx.destination); o.start(t+i*0.35); o.stop(t+i*0.35+1.5);
+  });
+});
+</script>
+<script>
+'use strict';
+/* ================= TEXT TO SPEECH (grave voice) ================= */
+function loadVoices(){
+  var sel=$('ttsVoice'), voices=speechSynthesis.getVoices();
+  var bn=voices.filter(function(v){ return /^bn/i.test(v.lang); });
+  sel.innerHTML='';
+  var list=bn.length?bn:voices;
+  list.forEach(function(v,i){
+    var o=document.createElement('option'); o.value=v.name;
+    o.textContent=v.name+' ('+v.lang+')'; sel.appendChild(o);
+  });
+  if(!bn.length && voices.length){
+    $('ttsNote').textContent='⚠️ এই ফোনে বাংলা ভয়েস পাওয়া যায়নি। ফোনের সেটিংস → ভাষা → টেক্সট-টু-স্পিচ থেকে বাংলা (বাংলাদেশ) ভয়েস ডাউনলোড করে আবার অ্যাপ খুলুন। ততক্ষণ অন্য ভয়েসে বাংলা ঠিকমতো শোনা যাবে না।';
+  } else if(bn.length){
+    $('ttsNote').textContent='বাংলা ভয়েস পাওয়া গেছে ('+bn.length+'টি)। গভীর ও ধীর করে মাহফিলের ঘোষণার মতো গম্ভীর কণ্ঠে শোনানো হবে।';
+  }
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged=loadVoices;
+} else {
+  $('ttsNote').textContent='⚠️ এই ফোনে টেক্সট-টু-স্পিচ সমর্থিত নয়।';
+}
+function speakGrave(text){
+  if(!('speechSynthesis' in window)){ toast('এই ফোনে টেক্সট-টু-স্পিচ নেই'); return; }
+  speechSynthesis.cancel();
+  var parts=String(text).split(/(?<=[।.!?])\s+/).filter(Boolean);
+  if(!parts.length) parts=[text];
+  var voices=speechSynthesis.getVoices();
+  var chosen=voices.filter(function(v){return v.name===$('ttsVoice').value;})[0] ||
+             voices.filter(function(v){return /^bn/i.test(v.lang);})[0];
+  parts.forEach(function(p){
+    var u=new SpeechSynthesisUtterance(p);
+    u.lang='bn-BD';
+    if(chosen) u.voice=chosen;
+    u.pitch=Math.max(0.1,$('ttsPitch').value/100);
+    u.rate=Math.max(0.3,$('ttsRate').value/100);
+    u.volume=1;
+    speechSynthesis.speak(u);
+  });
+}
+$('btnTts').addEventListener('click',function(){
+  var t=$('ttsText').value.trim();
+  if(!t){ toast('আগে লেখা লিখুন'); return; }
+  speakGrave(t);
+  histAdd('audio','টেক্সট-টু-স্পিচ ঘোষণা');
+});
+$('btnTtsStop').addEventListener('click',function(){ if('speechSynthesis' in window) speechSynthesis.cancel(); });
+document.querySelectorAll('.soundgrid button[data-say]').forEach(function(b){
+  b.addEventListener('click',function(){ speakGrave(b.dataset.say); });
+});
+
+/* ---------- init ---------- */
+histRender();
+</script>
+<script>
+'use strict';
+/* ================= SPLASH ================= */
+(function(){
+  var sp=$('splash'); if(!sp) return;
+  function hide(){ sp.classList.add('hide'); setTimeout(function(){ sp.style.display='none'; },650); }
+  sp.addEventListener('click',hide);
+  setTimeout(hide,1900);
+  setTimeout(hide,3200); /* failsafe: never blocks use */
+})();
+</script>
+<script>
+'use strict';
+/* ===== poster -> miking, package, speech-to-text, reels, noise learning ===== */
+function posterInfo(){
+  var d=$('pDate').value?new Date($('pDate').value+'T12:00:00'):new Date();
+  return {title:$('pTitle').value,org:$('pOrg').value,date:d,dateStr:bnDateStr(d),
+    time:$('pTime').value,place:$('pPlace').value,guest:$('pGuest').value,
+    speaker:$('pSpeaker').value,guests:($('pSpeakers')?$('pSpeakers').value:''),chair:$('pChair').value,
+    contact:$('pContact').value,phone:$('pPhone').value};
+}
+function mikingTextFromPoster(){
+  var i=posterInfo();
+  var txt='আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ। সম্মানিত এলাকাবাসী! আপনাদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী '+
+    i.dateStr+(i.time?' '+i.time:'')+' '+i.place+'-এ অনুষ্ঠিত হতে যাচ্ছে '+i.title+'। ';
+  if(i.guest) txt+='উক্ত মাহফিলে প্রধান অতিথি হিসেবে তাশরিফ আনবেন '+i.guest+'। ';
+  if(i.speaker) txt+='প্রধান বক্তা হিসেবে বয়ান পেশ করবেন '+i.speaker+'। ';
+  if(i.guests) txt+='আমন্ত্রিত মেহমান হিসেবে থাকবেন '+i.guests.split('\n').filter(Boolean).join(', ')+'। ';
+  txt+='উক্ত মাহফিলে আপনারা সবাই আমন্ত্রিত। দলে দলে যোগদান করে মাহফিলকে সাফল্যমণ্ডিত করুন। '+
+    'আবারও বলছি, আগামী '+i.dateStr+(i.time?' '+i.time:'')+', '+i.place+' — '+i.title+'। সবাইকে আসার জন্য বিশেষভাবে অনুরোধ করা হলো।';
+  return txt;
+}
+function fillMikingFromPoster(){
+  var i=posterInfo();
+  $('sName').value=i.title;
+  if($('pDate').value) $('sDate').value=$('pDate').value;
+  $('sPlace').value=i.place;
+  $('sSpeakers').value=[i.guest?'প্রধান অতিথি '+i.guest:'',i.speaker?'প্রধান বক্তা '+i.speaker:'']
+    .filter(Boolean).join(' ও ');
+  var txt=mikingTextFromPoster();
+  $('sText').value=txt; $('teleInner').textContent=txt;
+  return txt;
+}
+$('btnPosterToMiking').addEventListener('click',function(){
+  fillMikingFromPoster(); gotoTab('record');
+  toast('পোস্টার থেকে মাইকিং লেখা তৈরি হয়েছে — রেকর্ড বাটন চাপুন');
+});
+$('btnPosterMikingSpeak').addEventListener('click',function(){
+  var txt=fillMikingFromPoster();
+  $('ttsText').value=txt;
+  speakGrave(txt);
+  toast('গম্ভীর কণ্ঠে মাইকিং বাজছে');
+});
+$('btnPackage').addEventListener('click',function(){
+  var i=posterInfo();
+  drawPoster();
+  posterBlob().then(function(b){ saveBlob(b,'mahfil-poster.png'); });
+  fillMikingFromPoster();
+  $('fbCaption').value=
+    '🤲 '+i.title+' 🤲\n\n'+
+    '📅 তারিখ: '+i.dateStr+(i.time?' · '+i.time:'')+'\n'+
+    '📍 স্থান: '+i.place+'\n'+
+    (i.guest?'🌟 প্রধান অতিথি: '+i.guest+'\n':'')+
+    (i.speaker?'🎙️ প্রধান বক্তা: '+i.speaker+'\n':'')+
+    (i.guests?'🌟 আমন্ত্রিত মেহমান: '+i.guests.split('\n').filter(Boolean).join(', ')+'\n':'')+
+    (i.contact?'📞 যোগাযোগ: '+i.contact+(i.phone?' · '+i.phone:'')+'\n':'')+
+    '\nসবাইকে আন্তরিকভাবে আমন্ত্রণ জানাচ্ছি। দলে দলে যোগদান করে মাহফিলকে সাফল্যমণ্ডিত করুন।\n\n'+
+    '#মাহফিল #ওয়াজ #তাফসিরুল_কুরআন #ইসলামিক_মাহফিল #MahfilStudio';
+  histAdd('poster','এক ক্লিকে প্যাকেজ: '+i.title);
+  toast('প্যাকেজ তৈরি: পোস্টার ডাউনলোড হচ্ছে, ক্যাপশন ও মাইকিং লেখা তৈরি');
+});
+$('btnCaptionCopy').addEventListener('click',function(){
+  var t=$('fbCaption').value;
+  if(!t){ toast('আগে প্যাকেজ বাটনে চাপুন'); return; }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(function(){toast('ক্যাপশন কপি হয়েছে');})
+      .catch(function(){toast('ক্যাপশন সিলেক্ট করে কপি করুন');});
+  else toast('ক্যাপশন সিলেক্ট করে কপি করুন');
+});
+
+/* ---- speech-to-text (Bengali voice typing) ---- */
+function voiceType(target){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast('এই ফোনে মুখে বলে লেখা সমর্থিত নয় — কিবোর্ডের মাইক বাটন ব্যবহার করুন'); return; }
+  var rec=new SR(); rec.lang='bn-BD'; rec.interimResults=false; rec.maxAlternatives=1;
+  toast('বলুন… শুনছি');
+  rec.onresult=function(e){
+    var t=e.results[0][0].transcript;
+    target.value=(target.dataset.touched&&target.value?target.value.replace(/\s+$/,'')+' ':'')+t; target.dataset.touched='1';
+    target.dispatchEvent(new Event('input'));
+    toast('লেখা বসেছে');
+  };
+  rec.onerror=function(){ toast('শোনা যায়নি — আবার চেষ্টা করুন'); };
+  try{ rec.start(); }catch(e){ toast('মুখে বলে লেখা শুরু করা যায়নি'); }
+}
+['pTitle','pOrg','pPlace','pGuest','pSpeaker','sText','ttsText'].forEach(function(id){
+  var el=$(id); if(!el) return;
+  var b=document.createElement('button');
+  b.className='chip'; b.type='button'; b.textContent='🎤 মুখে বলে লিখুন';
+  b.style.margin='4px 0 10px';
+  b.addEventListener('click',function(){ voiceType(el); });
+  el.parentNode.insertBefore(b,el.nextSibling);
+});
+
+/* ---- noise-profile learning + spectral subtraction ---- */
+function fft(re,im,inverse){
+  var n=re.length,i,j,bit,len,ang,wr,wi,ur,ui,vr,vi,tr,ti;
+  for(i=1,j=0;i<n;i++){
+    bit=n>>1;
+    for(;j&bit;bit>>=1) j^=bit;
+    j^=bit;
+    if(i<j){ tr=re[i];re[i]=re[j];re[j]=tr; ti=im[i];im[i]=im[j];im[j]=ti; }
+  }
+  for(len=2;len<=n;len<<=1){
+    ang=(inverse?2:-2)*Math.PI/len;
+    wr=Math.cos(ang); wi=Math.sin(ang);
+    for(i=0;i<n;i+=len){
+      ur=1; ui=0;
+      for(j=0;j<len/2;j++){
+        vr=re[i+j+len/2]*ur-im[i+j+len/2]*ui;
+        vi=re[i+j+len/2]*ui+im[i+j+len/2]*ur;
+        re[i+j+len/2]=re[i+j]-vr; im[i+j+len/2]=im[i+j]-vi;
+        re[i+j]+=vr; im[i+j]+=vi;
+        tr=ur*wr-ui*wi; ui=ur*wi+ui*wr; ur=tr;
+      }
+    }
+  }
+  if(inverse) for(i=0;i<n;i++){ re[i]/=n; im[i]/=n; }
+}
+var NOISE_FFT=2048;
+function noiseProfileFromBuffer(buf){
+  var d=buf.getChannelData(0), N=NOISE_FFT, hop=N/2;
+  var prof=new Float32Array(N/2+1), frames=0;
+  var win=new Float32Array(N);
+  for(var i=0;i<N;i++) win[i]=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
+  for(var off=0;off+N<=d.length;off+=hop){
+    var re=new Float32Array(N), im=new Float32Array(N);
+    for(i=0;i<N;i++) re[i]=d[off+i]*win[i];
+    fft(re,im,false);
+    for(i=0;i<=N/2;i++) prof[i]+=Math.sqrt(re[i]*re[i]+im[i]*im[i]);
+    frames++;
+  }
+  if(frames) for(i=0;i<=N/2;i++) prof[i]/=frames;
+  return prof;
+}
+function spectralSubtract(buf,prof,strength){
+  var ctx=getCtx(), N=NOISE_FFT, hop=N/2;
+  var out=ctx.createBuffer(buf.numberOfChannels,buf.length,buf.sampleRate);
+  var win=new Float32Array(N), i;
+  for(i=0;i<N;i++) win[i]=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
+  var alpha=0.6+strength*1.6, floor=0.08;
+  for(var ch=0;ch<buf.numberOfChannels;ch++){
+    var d=buf.getChannelData(ch), o=out.getChannelData(ch);
+    var norm=new Float32Array(buf.length);
+    for(var off=0;off+N<=d.length;off+=hop){
+      var re=new Float32Array(N), im=new Float32Array(N);
+      for(i=0;i<N;i++) re[i]=d[off+i]*win[i];
+      fft(re,im,false);
+      for(i=0;i<N;i++){
+        var bin=i<=N/2?i:N-i;
+        var mag=Math.sqrt(re[i]*re[i]+im[i]*im[i]);
+        if(mag>1e-9){
+          var gain=Math.max(floor,1-alpha*prof[bin]/mag);
+          re[i]*=gain; im[i]*=gain;
+        }
+      }
+      fft(re,im,true);
+      for(i=0;i<N;i++){ o[off+i]+=re[i]*win[i]; norm[off+i]+=win[i]*win[i]; }
+    }
+    for(i=0;i<buf.length;i++) if(norm[i]>0.001) o[i]/=norm[i];
+  }
+  return out;
+}
+window._noiseProfile=null;
+$('btnNoiseLearn').addEventListener('click',function(){
+  var btn=this; btn.disabled=true; btn.textContent='শিখছি… চুপ করে থাকুন (৩ সেকেন্ড)';
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+  .then(function(stream){
+    var rec=new MediaRecorder(stream), chunks=[];
+    rec.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+    rec.onstop=function(){
+      stream.getTracks().forEach(function(t){t.stop();});
+      new Blob(chunks).arrayBuffer().then(function(ab){
+        return getCtx().decodeAudioData(ab);
+      }).then(function(buf){
+        window._noiseProfile=noiseProfileFromBuffer(buf);
+        $('noiseLearnNote').textContent='✅ নয়েজ শেখা হয়েছে — এখন এনহ্যান্স/তৈরি বাটন চাপলেই এই জায়গার ব্যাকগ্রাউন্ড শব্দ বাদ যাবে।';
+        btn.disabled=false; btn.textContent='🎧 আবার নয়েজ শিখুন';
+        toast('নয়েজ শেখা হয়েছে');
+      }).catch(function(){
+        btn.disabled=false; btn.textContent='🎧 নয়েজ শেখা — ৩ সেকেন্ড নীরবতা রেকর্ড করুন';
+        toast('নয়েজ শেখা যায়নি — আবার চেষ্টা করুন');
+      });
+    };
+    rec.start();
+    setTimeout(function(){ if(rec.state!=='inactive') rec.stop(); },3000);
+  }).catch(function(){
+    btn.disabled=false; btn.textContent='🎧 নয়েজ শেখা — ৩ সেকেন্ড নীরবতা রেকর্ড করুন';
+    toast('মাইক্রোফোনের অনুমতি পাওয়া যায়নি');
+  });
+});
+
+</script>
+</body>
+</html>
