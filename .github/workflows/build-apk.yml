@@ -1,0 +1,84 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Restore web assets from base64
+        run: |
+          for f in assets/*.b64; do
+            base64 --decode "$f" > "${f%.b64}"
+          done
+          ls -la assets/ lib/
+
+      - name: Prepare web folder for Capacitor
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          cp -r assets www/assets
+          cp -r lib www/lib
+          rm -f www/assets/*.b64
+          echo "www asset count:"
+          find www -type f | sort
+          test "$(find www -type f | wc -l)" -eq 12
+
+      - name: Install Capacitor and add Android platform
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Install icon, version, signing and permissions
+        run: |
+          bash setup/install.sh
+
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Name APK asset
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Mahfil-Studio.apk
+          ls -la Mahfil-Studio.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mahfil-Studio-APK
+          path: Mahfil-Studio.apk
+          if-no-files-found: error
+
+      - name: Create GitHub release (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: Mahfil Studio v1.0
+          body_path: release-notes-v1.0.md
+          files: Mahfil-Studio.apk
